@@ -1,0 +1,11 @@
+Put your photos inside this "photos" folder with these filenames:
+
+1. hero.jpg     -> Main birthday portrait at the top of the page
+2. photo1.jpg   -> Chapter 1: How our talking stage started
+3. photo2.jpg   -> Chapter 2: Late night talks & little details
+4. photo3.jpg   -> Chapter 3: When I realized it was more than just talking
+5. photo4.jpg   -> Chapter 4: Inside jokes, laughs & patience
+6. photo5.jpg   -> Chapter 5: Celebrating you today (Birthday photo)
+7. defender.jpg -> Her photo for the 99-Rated Defender card in the "Match Report" tab!
+
+Tip: If any photo isn't added yet, the website automatically shows a cute warm Polaroid placeholder card so nothing looks broken.

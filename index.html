@@ -1,0 +1,5536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Story &amp; Your Birthday 🌿🤎 | NN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Caveat:wght@500;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Exact Palette from Your Inspiration Images */
+      --green-deep: #132415;
+      --green-forest: #1D3520;
+      --green-leaf: #3A4F33;
+      --brown-deep: #382516;
+      --brown-rich: #4A3321;
+      --brown-warm: #63462F;
+      --beige-sand: #C5B39B;
+      --beige-soft: #DFD3C1;
+      --parchment: #F3ECE1;
+      --gold-line: #C6A978;
+      --gold-bright: #F4D499;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--parchment);
+      background-color: var(--brown-deep);
+      overflow-x: hidden;
+      padding-bottom: 100px;
+      position: relative;
+    }
+
+    /* =====================================================================
+       ORGANIC BOTANICAL WAVE & GOLD LINE ARTWORK BACKDROP
+       ===================================================================== */
+    .botanical-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: var(--brown-rich);
+    }
+
+    .botanical-backdrop svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.07;
+      background-image: radial-gradient(var(--parchment) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* =====================================================================
+       DRAPED WARM EDISON FAIRY STRING LIGHTS ACROSS TOP CEILING
+       ===================================================================== */
+    .ceiling-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      pointer-events: none;
+      z-index: 95;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      overflow: hidden;
+    }
+
+    .ceiling-lights::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: -20px;
+      right: -20px;
+      height: 18px;
+      border-bottom: 2px solid rgba(198, 169, 120, 0.45);
+      border-radius: 50%;
+    }
+
+    .bulb {
+      width: 12px;
+      height: 16px;
+      margin-top: 12px;
+      border-radius: 50% 50% 60% 60%;
+      background: radial-gradient(circle, #FFFDF0 20%, #F6C976 70%, transparent 100%);
+      box-shadow: 0 0 14px 4px rgba(246, 201, 118, 0.75), 0 0 32px 10px rgba(244, 182, 78, 0.35);
+      animation: bulbPulse 2.4s ease-in-out infinite alternate;
+    }
+
+    .bulb:nth-child(even) {
+      animation-delay: 1.1s;
+      margin-top: 16px;
+    }
+
+    @keyframes bulbPulse {
+      0% { opacity: 0.72; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* =====================================================================
+       FALLING BOTANICAL LEAVES & LEAF-FRAMED MINI PHOTO DROPS (SNOWFALL)
+       ===================================================================== */
+    #snowfallLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 80;
+      overflow: hidden;
+    }
+
+    .falling-leaf {
+      position: absolute;
+      top: -80px;
+      pointer-events: none;
+      animation: fallSway linear forwards;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .falling-photo-drop {
+      position: absolute;
+      top: -110px;
+      width: 72px;
+      height: 82px;
+      padding: 4px 4px 12px;
+      background: var(--parchment);
+      border: 1.5px solid var(--gold-line);
+      border-radius: 16px 4px 16px 4px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 14px rgba(198, 169, 120, 0.4);
+      pointer-events: auto;
+      cursor: pointer;
+      animation: fallSway linear forwards;
+      transition: transform 0.2s ease;
+    }
+
+    .falling-photo-drop:hover {
+      transform: scale(1.22) !important;
+      z-index: 95;
+    }
+
+    .falling-photo-drop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      border-radius: 12px 2px 12px 2px;
+      display: block;
+    }
+
+    .falling-photo-drop::after {
+      content: "🌿";
+      position: absolute;
+      top: -10px;
+      right: -8px;
+      font-size: 0.95rem;
+    }
+
+    @keyframes fallSway {
+      0% {
+        transform: translate3d(0, -100px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.92; }
+      50% {
+        transform: translate3d(var(--sway-mid, 45px), 52vh, 0) rotate(var(--rot-mid, 18deg));
+        opacity: 0.92;
+      }
+      90% { opacity: 0.85; }
+      100% {
+        transform: translate3d(var(--sway-end, -35px), 108vh, 0) rotate(var(--rot-end, -22deg));
+        opacity: 0;
+      }
+    }
+
+    /* =====================================================================
+       GLOWY "NN" MONOGRAM LOGO & TOP NAVIGATION BAR
+       ===================================================================== */
+    .top-nav {
+      position: sticky;
+      top: 18px;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      padding: 0 16px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nn-glow-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--green-forest), var(--green-deep));
+      border: 2px solid var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.06em;
+      color: var(--gold-bright);
+      text-shadow: 0 0 10px var(--gold-bright), 0 0 22px var(--gold-line);
+      box-shadow: 0 0 18px rgba(244, 212, 153, 0.55), inset 0 0 10px rgba(244, 212, 153, 0.3);
+      animation: nnGlowPulse 2.6s ease-in-out infinite alternate;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* PROFILE PICTURE (PP) BESIDE THE NN LOGO */
+    .nn-diva-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .diva-pp-badge {
+      position: relative;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #FFFDF0 0%, var(--gold-bright) 45%, #D49B35 100%);
+      box-shadow:
+        0 0 20px rgba(244, 212, 153, 0.75),
+        0 0 38px rgba(198, 169, 120, 0.45);
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.28s ease;
+      animation: nnGlowPulse 2.8s ease-in-out infinite alternate;
+      user-select: none;
+    }
+
+    .diva-pp-badge:hover {
+      transform: scale(1.12);
+      box-shadow:
+        0 0 32px rgba(255, 240, 180, 1),
+        0 0 60px rgba(244, 212, 153, 0.85);
+    }
+
+    .diva-pp-badge img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 22%;
+      border: 1.5px solid var(--green-deep);
+      display: block;
+    }
+
+    /* Hero Header NN + PP Pair */
+    .hero-crest-pair {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin: 0 auto 16px;
+    }
+
+    .hero-crest-pair .hero-nn-crest {
+      margin: 0;
+    }
+
+    .hero-diva-pp {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #FFFDF0 0%, var(--gold-bright) 50%, #C6923A 100%);
+      box-shadow:
+        0 0 28px rgba(244, 212, 153, 0.78),
+        0 0 55px rgba(198, 169, 120, 0.42);
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.3s ease;
+      animation: nnGlowPulse 2.8s ease-in-out infinite alternate;
+    }
+
+    .hero-diva-pp:hover {
+      transform: scale(1.1);
+      box-shadow:
+        0 0 42px rgba(255, 244, 196, 1),
+        0 0 75px rgba(244, 212, 153, 0.85);
+    }
+
+    .hero-diva-pp img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 22%;
+      border: 2px solid var(--green-deep);
+      display: block;
+    }
+
+    /* Diva Spotlight Lightbox Overlay when clicking her PP */
+    .diva-spotlight-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: radial-gradient(circle at 50% 45%, rgba(56, 37, 22, 0.88) 0%, rgba(12, 22, 14, 0.96) 100%);
+      backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: pointer;
+    }
+
+    .diva-spotlight-modal.open {
+      display: flex;
+      animation: gentleFade 0.35s ease;
+    }
+
+    .diva-spotlight-card {
+      position: relative;
+      width: min(400px, 92vw);
+      background: linear-gradient(160deg, #FBF3E4 0%, #E7D2AC 100%);
+      border: 3px solid var(--gold-bright);
+      border-radius: 24px;
+      padding: 18px 18px 22px;
+      text-align: center;
+      color: var(--brown-deep);
+      box-shadow:
+        0 25px 65px rgba(0, 0, 0, 0.7),
+        0 0 55px rgba(244, 212, 153, 0.75);
+      cursor: default;
+      animation: messiPopIn 0.45s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+    }
+
+    .diva-spotlight-card img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 16px;
+      border: 2px solid var(--brown-rich);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .diva-spotlight-pill {
+      display: inline-block;
+      margin-top: 14px;
+      background: linear-gradient(90deg, var(--green-deep), var(--brown-deep));
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold-bright);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 999px;
+      box-shadow: 0 0 16px rgba(244, 212, 153, 0.45);
+    }
+
+    .diva-spotlight-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--brown-deep);
+      margin-top: 6px;
+    }
+
+    @keyframes nnGlowPulse {
+      0% {
+        box-shadow: 0 0 14px rgba(244, 212, 153, 0.45), inset 0 0 8px rgba(244, 212, 153, 0.25);
+        transform: scale(1);
+      }
+      100% {
+        box-shadow: 0 0 28px rgba(244, 212, 153, 0.85), 0 0 48px rgba(198, 169, 120, 0.45), inset 0 0 14px rgba(244, 212, 153, 0.45);
+        transform: scale(1.05);
+      }
+    }
+
+    .tab-bar {
+      background: rgba(19, 36, 21, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--gold-line);
+      padding: 6px;
+      border-radius: 999px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--beige-sand);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      color: var(--parchment);
+    }
+
+    .tab-btn.active {
+      background: var(--brown-rich);
+      color: var(--parchment);
+      border: 1px solid var(--gold-line);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .snow-toggle-btn {
+      background: rgba(56, 37, 22, 0.9);
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold-line);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .snow-toggle-btn:hover {
+      background: var(--gold-line);
+      color: var(--green-deep);
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      position: relative;
+      z-index: 5;
+      max-width: 1220px;
+      margin: 26px auto 0;
+      padding: 0 20px;
+      animation: gentleFade 0.5s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes gentleFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       COZY HERO HEADER PLAQUE WITH GLOWING "NN" CREST
+       ===================================================================== */
+    .hero-plaque {
+      max-width: 820px;
+      margin: 0 auto 34px;
+      background: linear-gradient(145deg, rgba(19, 36, 21, 0.93), rgba(56, 37, 22, 0.95));
+      border: 1.5px solid var(--gold-line);
+      border-radius: 28px;
+      padding: 36px 32px;
+      text-align: center;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.48);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-nn-crest {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(29, 53, 32, 0.95) 0%, rgba(19, 36, 21, 1) 100%);
+      border: 2px solid var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 0 28px rgba(244, 212, 153, 0.65), 0 0 55px rgba(198, 169, 120, 0.35), inset 0 0 18px rgba(244, 212, 153, 0.3);
+      animation: nnGlowPulse 2.8s ease-in-out infinite alternate;
+    }
+
+    .hero-nn-crest span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: -0.08em;
+      color: var(--gold-bright);
+      text-shadow: 0 0 14px var(--gold-bright), 0 0 28px var(--gold-line);
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold-line);
+      border: 1px solid rgba(198, 169, 120, 0.45);
+      padding: 5px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-plaque h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
+      font-weight: 600;
+      color: var(--parchment);
+      line-height: 1.15;
+    }
+
+    .hero-plaque h1 em {
+      font-style: italic;
+      color: var(--gold-bright);
+      text-shadow: 0 0 18px rgba(244, 212, 153, 0.35);
+    }
+
+    .hero-plaque p {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      color: var(--beige-soft);
+      margin-top: 8px;
+    }
+
+    /* =====================================================================
+       SECTION CONTAINER CARDS
+       ===================================================================== */
+    .workspace-card {
+      background: rgba(19, 36, 21, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(198, 169, 120, 0.5);
+      border-radius: 28px;
+      padding: 28px 24px 32px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.45);
+      margin-bottom: 36px;
+    }
+
+    .zone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(198, 169, 120, 0.25);
+    }
+
+    .zone-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .zone-title h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--parchment);
+    }
+
+    .zone-badge {
+      background: rgba(198, 169, 120, 0.18);
+      color: var(--gold-bright);
+      border: 1px solid rgba(198, 169, 120, 0.45);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .zone-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cozy-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-line);
+      background: var(--brown-rich);
+      color: var(--parchment);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .cozy-btn:hover,
+    .cozy-btn.active {
+      background: var(--gold-line);
+      color: var(--green-deep);
+      transform: translateY(-1px);
+    }
+
+    .cozy-btn.green-accent {
+      background: var(--green-forest);
+    }
+
+    /* =====================================================================
+       ZONE 1: THE SWINGING CLOTHESLINE (BALANCED ASPECT RATIOS)
+       ===================================================================== */
+    .clothesline-zone {
+      min-height: 290px;
+      background: linear-gradient(180deg, rgba(29, 53, 32, 0.78) 0%, rgba(56, 37, 22, 0.68) 100%);
+      border: 2px dashed rgba(198, 169, 120, 0.5);
+      border-radius: 22px;
+      padding: 46px 20px 26px;
+      position: relative;
+      transition: border-color 0.25s ease, background 0.25s ease;
+      margin-bottom: 34px;
+    }
+
+    .clothesline-zone.drag-over {
+      border-color: var(--gold-bright);
+      background: rgba(198, 169, 120, 0.18);
+      box-shadow: inset 0 0 35px rgba(244, 212, 153, 0.28);
+    }
+
+    .twine-line {
+      position: relative;
+      padding-top: 34px;
+      min-height: 230px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .twine-line::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: -10px;
+      right: -10px;
+      height: 4px;
+      background: repeating-linear-gradient(
+        45deg,
+        #7B583B 0px,
+        #7B583B 6px,
+        #C6A978 6px,
+        #C6A978 12px
+      );
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), 0 0 14px rgba(244, 212, 153, 0.35);
+      border-radius: 99px;
+    }
+
+    .twine-line::after {
+      content: "✦    •    ✦    •    ✦    •    ✦    •    ✦    •    ✦    •    ✦";
+      position: absolute;
+      top: -4px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #FFF4C8;
+      text-shadow: 0 0 12px #F6C976, 0 0 22px #E8A838;
+      font-size: 1.05rem;
+      letter-spacing: 0.85rem;
+      pointer-events: none;
+      overflow: hidden;
+      white-space: nowrap;
+      animation: softGlitterBreath 3.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes softGlitterBreath {
+      0% { opacity: 0.65; filter: drop-shadow(0 0 4px rgba(244, 212, 153, 0.4)); }
+      100% { opacity: 1; filter: drop-shadow(0 0 12px rgba(255, 243, 196, 0.9)); }
+    }
+
+    /* Gentle Fairy Lights & Subtle Glitters Draped Along the Clothesline */
+    .clothesline-lights-garland {
+      position: absolute;
+      top: 12px;
+      left: 24px;
+      right: 24px;
+      height: 28px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .line-fairy-bulb {
+      width: 9px;
+      height: 12px;
+      border-radius: 50% 50% 55% 55%;
+      background: radial-gradient(circle at 50% 35%, #FFFFFF, #FFE7A0 60%, #E5A93C 100%);
+      box-shadow:
+        0 0 10px 3px rgba(255, 226, 140, 0.72),
+        0 0 22px 6px rgba(232, 168, 56, 0.35);
+      transform-origin: top center;
+      animation: lineBulbTwinkle 3.2s ease-in-out infinite alternate;
+      position: relative;
+    }
+
+    .line-fairy-bulb::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 2.5px;
+      width: 4px;
+      height: 4px;
+      background: #5C4028;
+      border-radius: 1px;
+    }
+
+    .line-fairy-bulb:nth-child(even) {
+      animation-duration: 4.1s;
+      animation-delay: 1.1s;
+      margin-top: 3px;
+    }
+
+    .line-fairy-bulb:nth-child(3n) {
+      animation-duration: 3.6s;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes lineBulbTwinkle {
+      0% {
+        opacity: 0.68;
+        transform: scale(0.92) rotate(-3deg);
+        box-shadow: 0 0 7px 2px rgba(255, 226, 140, 0.45);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.06) rotate(3deg);
+        box-shadow: 0 0 14px 4px rgba(255, 234, 168, 0.88), 0 0 26px 8px rgba(232, 168, 56, 0.42);
+      }
+    }
+
+    .line-glitter-spark {
+      font-size: 0.78rem;
+      color: #FFF6D6;
+      text-shadow: 0 0 8px #F4D499, 0 0 14px #E5A93C;
+      opacity: 0.75;
+      margin-top: -4px;
+      animation: subtleGlitterTwinkle 2.8s ease-in-out infinite alternate;
+    }
+
+    .line-glitter-spark:nth-child(odd) {
+      animation-delay: 1.3s;
+    }
+
+    @keyframes subtleGlitterTwinkle {
+      0% { opacity: 0.25; transform: scale(0.8) rotate(0deg); }
+      100% { opacity: 0.9; transform: scale(1.15) rotate(18deg); }
+    }
+
+    .clothesline-empty-hint {
+      text-align: center;
+      padding: 46px 20px;
+      color: var(--beige-soft);
+      font-family: 'Caveat', cursive;
+      font-size: 1.7rem;
+      pointer-events: none;
+    }
+
+    .hung-polaroid {
+      position: relative;
+      width: 195px;
+      background: var(--parchment);
+      padding: 10px 10px 14px;
+      border-radius: 6px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+      transform-origin: 50% -18px;
+      animation: gentlePendulum 3.8s ease-in-out infinite alternate;
+      animation-delay: var(--sway-delay, 0s);
+      cursor: pointer;
+      color: var(--brown-deep);
+    }
+
+    .hung-polaroid.wide-card {
+      width: 245px;
+    }
+
+    .hung-polaroid.just-clipped {
+      animation: clipDropBounce 0.9s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+    }
+
+    @keyframes clipDropBounce {
+      0% { transform: rotate(-16deg) scale(1.1); }
+      45% { transform: rotate(10deg) scale(1); }
+      75% { transform: rotate(-5deg); }
+      100% { transform: rotate(var(--a1, -2deg)); }
+    }
+
+    @keyframes gentlePendulum {
+      0% { transform: rotate(var(--a1, -2.2deg)); }
+      100% { transform: rotate(var(--a2, 2.2deg)); }
+    }
+
+    .hung-polaroid:hover {
+      animation: hoverSwing 0.9s ease-in-out infinite alternate !important;
+      z-index: 10;
+    }
+
+    @keyframes hoverSwing {
+      0% { transform: rotate(-4.5deg) scale(1.04); }
+      100% { transform: rotate(4.5deg) scale(1.04); }
+    }
+
+    .clothespin {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 32px;
+      background: linear-gradient(90deg, #6E4A2E, #A37854 50%, #583921);
+      border: 1px solid #2A190D;
+      border-radius: 3px;
+      box-shadow: 2px 3px 6px rgba(0,0,0,0.35);
+      z-index: 5;
+    }
+
+    .clothespin::after {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FFF2B8;
+      box-shadow: 0 0 8px 2px rgba(255, 228, 142, 0.8), 0 0 16px 4px rgba(232, 168, 56, 0.4);
+    }
+
+    .hung-order-pill {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: var(--green-deep);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-line);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      z-index: 6;
+    }
+
+    .hung-polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      object-fit: cover;
+      object-position: center center;
+      border-radius: 3px;
+      display: block;
+      background: var(--brown-deep);
+    }
+
+    .hung-polaroid.wide-card img {
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      background: #F5EDE0;
+    }
+
+    .hung-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
+      color: var(--brown-deep);
+      text-align: center;
+      margin-top: 6px;
+      line-height: 1.15;
+    }
+
+    .unclip-btn {
+      margin-top: 6px;
+      width: 100%;
+      border: 1px solid rgba(56, 37, 22, 0.25);
+      background: var(--beige-soft);
+      color: var(--brown-deep);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .unclip-btn:hover {
+      background: var(--brown-rich);
+      color: var(--parchment);
+    }
+
+    /* =====================================================================
+       ZONE 2A: NEAT GRID OF OUTFIT & DAY CARD PACKS + STANDALONE MEMORY CARD
+       ===================================================================== */
+    .packs-grid-wrapper {
+      display: none;
+    }
+    .packs-grid-wrapper.active {
+      display: block;
+    }
+
+    .opened-pack-drawer {
+      display: none;
+      background: linear-gradient(145deg, rgba(56, 37, 22, 0.95), rgba(29, 53, 32, 0.92));
+      border: 2px solid var(--gold-bright);
+      border-radius: 22px;
+      padding: 22px 20px 24px;
+      margin-bottom: 26px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+      animation: gentleFade 0.35s ease;
+    }
+
+    .opened-pack-drawer.open {
+      display: block;
+    }
+
+    .opened-pack-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed rgba(198, 169, 120, 0.4);
+    }
+
+    .opened-pack-top h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      color: var(--gold-bright);
+    }
+
+    .opened-pack-top p {
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      color: var(--beige-soft);
+    }
+
+    .opened-pack-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 20px;
+    }
+
+    .pack-member-card {
+      background: var(--parchment);
+      color: var(--brown-deep);
+      padding: 9px 9px 13px;
+      border-radius: 8px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
+      position: relative;
+      transition: transform 0.25s ease;
+      cursor: grab;
+    }
+
+    .pack-member-card:hover {
+      transform: translateY(-4px) rotate(-1deg);
+    }
+
+    .pack-member-card.already-hung {
+      opacity: 0.55;
+      border: 2px dashed var(--green-forest);
+    }
+
+    .pack-member-card img {
+      width: 100%;
+      aspect-ratio: 4 / 4.5;
+      object-fit: cover;
+      object-position: center center;
+      border-radius: 4px;
+      display: block;
+      cursor: pointer;
+    }
+
+    .pack-member-card.wide-card img {
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      background: #F5EDE0;
+    }
+
+    .pack-member-cap {
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+      text-align: center;
+      margin-top: 6px;
+      display: block;
+      color: var(--brown-deep);
+    }
+
+    .packs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 32px;
+      padding: 18px 8px;
+    }
+
+    .card-pack {
+      position: relative;
+      cursor: pointer;
+      padding-top: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    .card-pack:hover {
+      transform: translateY(-6px);
+    }
+
+    .pack-stack-box {
+      position: relative;
+      width: 100%;
+      max-width: 240px;
+      margin: 0 auto;
+    }
+
+    .pack-layer-back2,
+    .pack-layer-back1 {
+      position: absolute;
+      inset: 0;
+      background: var(--beige-soft);
+      border-radius: 10px;
+      border: 1.5px solid rgba(56, 37, 22, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.35s ease;
+    }
+
+    .pack-layer-back2 {
+      transform: rotate(6.5deg) translate(8px, -4px);
+      background: var(--beige-sand);
+    }
+
+    .pack-layer-back1 {
+      transform: rotate(-5.5deg) translate(-7px, -2px);
+    }
+
+    .card-pack:hover .pack-layer-back2 {
+      transform: rotate(11deg) translate(14px, -6px);
+    }
+
+    .card-pack:hover .pack-layer-back1 {
+      transform: rotate(-10deg) translate(-13px, -4px);
+    }
+
+    .pack-top-card {
+      position: relative;
+      z-index: 3;
+      background: var(--parchment);
+      color: var(--brown-deep);
+      padding: 11px 11px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--gold-line);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .pack-number-ribbon {
+      position: absolute;
+      top: -12px;
+      left: 14px;
+      background: var(--green-deep);
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold-line);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+      z-index: 5;
+    }
+
+    .pack-count-pill {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: rgba(19, 36, 21, 0.88);
+      color: var(--parchment);
+      border: 1px solid var(--gold-line);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      z-index: 5;
+    }
+
+    .pack-top-card img {
+      width: 100%;
+      aspect-ratio: 4 / 4.3;
+      object-fit: cover;
+      object-position: center center;
+      border-radius: 6px;
+      display: block;
+      background: var(--green-deep);
+    }
+
+    .pack-top-card.wide-cover img {
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      background: #F5EDE0;
+    }
+
+    .pack-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--brown-deep);
+      text-align: center;
+      margin-top: 10px;
+      line-height: 1.2;
+    }
+
+    .pack-outfit-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 1.2rem;
+      color: var(--brown-warm);
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .pack-open-hint {
+      margin-top: 8px;
+      display: block;
+      text-align: center;
+      background: var(--green-forest);
+      color: var(--parchment);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    /* =====================================================================
+       ZONE 2B: FREEFORM SCATTER & GIANT HEART TABLE
+       ===================================================================== */
+    .scatter-table-board {
+      display: none;
+      position: relative;
+      width: 100%;
+      height: 690px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(197, 179, 155, 0.16), rgba(56, 37, 22, 0.75)),
+        var(--brown-deep);
+      border: 1.5px solid var(--gold-line);
+      border-radius: 24px;
+      box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .scatter-table-board.active {
+      display: block;
+    }
+
+    .table-polaroid {
+      position: absolute;
+      width: 168px;
+      background: var(--parchment);
+      padding: 8px 8px 12px;
+      border-radius: 6px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      color: var(--brown-deep);
+      transition: left 0.65s cubic-bezier(0.25, 1.2, 0.4, 1), top 0.65s cubic-bezier(0.25, 1.2, 0.4, 1), transform 0.4s ease;
+    }
+
+    .table-polaroid.dragging {
+      cursor: grabbing;
+      transition: none !important;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+      transform: scale(1.08) rotate(0deg) !important;
+    }
+
+    .table-polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 4.3;
+      object-fit: cover;
+      object-position: center center;
+      border-radius: 3px;
+      display: block;
+      pointer-events: none;
+      background: var(--green-deep);
+    }
+
+    .table-polaroid.wide-card img {
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      background: #F5EDE0;
+    }
+
+    .table-polaroid-cap {
+      display: block;
+      font-family: 'Caveat', cursive;
+      font-size: 1.15rem;
+      color: var(--brown-deep);
+      text-align: center;
+      margin-top: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .clip-up-btn {
+      width: 100%;
+      margin-top: 5px;
+      border: none;
+      background: var(--green-forest);
+      color: var(--parchment);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 5px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .clip-up-btn:hover {
+      background: var(--brown-rich);
+    }
+
+    /* =====================================================================
+       ZONE 3: AUTOMATIC VINTAGE 35MM FILM REEL RECAP + "I LOVE YOU NATOULYY" FINALE
+       ===================================================================== */
+    .film-recap-card {
+      background: rgba(19, 36, 21, 0.88);
+      border: 1.5px solid var(--gold-line);
+      border-radius: 28px;
+      padding: 28px 24px 32px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.45);
+      margin-bottom: 36px;
+    }
+
+    /* Smooth Reel Progress Bar */
+    .reel-progress-bar-wrap {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .reel-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-line), var(--gold-bright));
+      box-shadow: 0 0 12px var(--gold-bright);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Dynamic Clip-to-Clip Cinema Projector Stage */
+    .reel-projector-stage {
+      display: none;
+      margin-bottom: 22px;
+      padding: 24px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 35%, rgba(74, 51, 33, 0.85), rgba(16, 29, 18, 0.96));
+      border: 1.5px solid var(--gold-line);
+      box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.65), 0 16px 38px rgba(0, 0, 0, 0.45);
+      grid-template-columns: minmax(220px, 310px) 1fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reel-projector-stage.active {
+      display: grid;
+    }
+
+    .projector-polaroid {
+      background: var(--parchment);
+      color: var(--brown-deep);
+      padding: 11px 11px 18px;
+      border-radius: 10px;
+      border: 2px solid var(--gold-line);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      transform-origin: center center;
+      animation: dynamicClipEnter 0.45s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+    }
+
+    @keyframes dynamicClipEnter {
+      0% {
+        opacity: 0;
+        transform: scale(0.84) rotate(-6deg) translateY(18px);
+        filter: brightness(1.35) blur(3px);
+      }
+      60% {
+        opacity: 1;
+        filter: brightness(1.05) blur(0px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(-1.5deg) translateY(0);
+        filter: brightness(1) blur(0px);
+      }
+    }
+
+    .projector-polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 4.3;
+      object-fit: cover;
+      object-position: center center;
+      border-radius: 6px;
+      display: block;
+      animation: kenBurnsDrift 2.4s ease-out forwards;
+    }
+
+    .projector-polaroid.wide-card img {
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      background: #F5EDE0;
+    }
+
+    @keyframes kenBurnsDrift {
+      0% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .projector-story-box {
+      text-align: left;
+      animation: noteSlideIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+
+    @keyframes noteSlideIn {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .projector-scene-tag {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+      background: rgba(198, 169, 120, 0.18);
+      border: 1px solid var(--gold-line);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.12em;
+    }
+
+    .projector-story-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--parchment);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .projector-story-box p {
+      font-family: 'Caveat', cursive;
+      font-size: 1.65rem;
+      color: var(--gold-bright);
+      line-height: 1.4;
+      background: rgba(56, 37, 22, 0.65);
+      border-left: 3px solid var(--gold-bright);
+      padding: 12px 16px;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .film-strip-container {
+      background: #101D12;
+      border-radius: 18px;
+      padding: 18px 0;
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.6), 0 14px 34px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border: 2px solid var(--gold-line);
+      scroll-behavior: smooth;
+    }
+
+    .film-sprockets {
+      height: 15px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 14px,
+        var(--beige-sand) 14px,
+        var(--beige-sand) 26px,
+        transparent 26px,
+        transparent 40px
+      );
+      opacity: 0.78;
+    }
+
+    .film-recap-track {
+      display: flex;
+      gap: 20px;
+      padding: 20px 28px;
+      width: max-content;
+      align-items: center;
+    }
+
+    .film-recap-track.reel-playing .film-frame:not(.active-playing) {
+      opacity: 0.46;
+      transform: scale(0.94);
+      filter: sepia(0.25);
+    }
+
+    .film-frame {
+      width: 235px;
+      background: var(--brown-deep);
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(198, 169, 120, 0.45);
+      cursor: pointer;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, box-shadow 0.55s ease, border-color 0.4s ease, filter 0.55s ease;
+      flex-shrink: 0;
+    }
+
+    .film-frame.active-playing {
+      border: 2.5px solid var(--gold-bright);
+      box-shadow: 0 0 32px rgba(244, 212, 153, 0.75), 0 14px 28px rgba(0, 0, 0, 0.5);
+      transform: scale(1.07) translateY(-4px);
+      opacity: 1;
+      z-index: 4;
+    }
+
+    .film-frame:hover {
+      transform: scale(1.04);
+      border-color: var(--gold-bright);
+    }
+
+    .film-frame-num {
+      font-family: monospace;
+      font-size: 0.72rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .film-frame img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: center center;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .film-frame.wide-card img {
+      object-fit: contain;
+      background: #F5EDE0;
+    }
+
+    .film-frame-cap {
+      font-family: 'Caveat', cursive;
+      font-size: 1.32rem;
+      color: var(--parchment);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    /* =====================================================================
+       3D ANIMATED BOTANICAL TREE-CHOPPING & SUIT/DRESS FINALE ("I LOVE YOU NATOULYY")
+       ===================================================================== */
+    .reel-finale-banner {
+      display: none;
+      margin-top: 26px;
+      padding: 38px 28px;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(198, 169, 120, 0.22), transparent 65%),
+        linear-gradient(145deg, rgba(16, 30, 18, 0.98), rgba(46, 30, 18, 0.98));
+      border: 2.5px solid var(--gold-bright);
+      box-shadow: 0 0 48px rgba(244, 212, 153, 0.5), inset 0 0 60px rgba(0, 0, 0, 0.65);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      perspective: 1400px;
+    }
+
+    .reel-finale-banner.show {
+      display: block;
+      animation: gentleFade 0.5s ease;
+    }
+
+    /* 3D Tree Chopping Stage */
+    .tree-chop-stage {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      padding: 20px 0;
+    }
+
+    .tree-3d-wrapper {
+      position: relative;
+      width: 240px;
+      height: 310px;
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease;
+      margin: 0 auto;
+    }
+
+    /* Tree Impact Shake on Axe Hit */
+    .tree-3d-wrapper.hit-shake {
+      animation: treeHitShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes treeHitShake {
+      0%, 100% { transform: rotateZ(0deg) translateX(0); }
+      20% { transform: rotateZ(-6deg) translateX(-10px) scale(0.97); }
+      45% { transform: rotateZ(5deg) translateX(8px); }
+      70% { transform: rotateZ(-3deg) translateX(-5px); }
+    }
+
+    /* Upper Tree Canopy + Upper Trunk (Topples in 3D when chopped!) */
+    .tree-upper-part {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 235px;
+      transform-origin: 50% 220px;
+      transform-style: preserve-3d;
+      transition: transform 1.15s cubic-bezier(0.55, 0.05, 0.68, 0.19), opacity 0.95s ease;
+      z-index: 4;
+    }
+
+    .tree-3d-wrapper.chopped .tree-upper-part {
+      transform: rotateZ(78deg) rotateX(-28deg) translate(95px, -30px) scale(0.85);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 3D Layered Botanical Canopy */
+    .canopy-layer {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50% 50% 44% 44%;
+      box-shadow:
+        inset -18px -18px 30px rgba(8, 18, 10, 0.75),
+        inset 14px 14px 24px rgba(198, 169, 120, 0.3),
+        0 14px 28px rgba(0, 0, 0, 0.45);
+      border: 1.5px solid rgba(198, 169, 120, 0.45);
+    }
+
+    .canopy-layer.c1 {
+      top: 58px;
+      width: 220px;
+      height: 120px;
+      background: radial-gradient(circle at 35% 30%, #3E5A36, #182E1B 75%);
+    }
+
+    .canopy-layer.c2 {
+      top: 24px;
+      width: 175px;
+      height: 105px;
+      background: radial-gradient(circle at 35% 30%, #4D6C42, #1E3822 78%);
+      transform: translateX(-50%) translateZ(18px);
+    }
+
+    .canopy-layer.c3 {
+      top: 0;
+      width: 125px;
+      height: 82px;
+      background: radial-gradient(circle at 40% 30%, #C6A978, #3A5332 72%);
+      transform: translateX(-50%) translateZ(32px);
+    }
+
+    /* 3D Cylindrical Tree Trunk */
+    .tree-trunk-upper {
+      position: absolute;
+      top: 155px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 58px;
+      height: 75px;
+      background: linear-gradient(90deg, #2A1A0E 0%, #5C3C24 38%, #734D31 55%, #24150B 100%);
+      border-left: 1.5px solid rgba(198, 169, 120, 0.35);
+      border-right: 1.5px solid rgba(0, 0, 0, 0.6);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trunk-nn-carving {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--gold-bright);
+      text-shadow: 0 0 10px var(--gold-bright);
+      border: 1px solid rgba(244, 212, 153, 0.55);
+      padding: 2px 7px;
+      border-radius: 50%;
+      background: rgba(25, 15, 8, 0.65);
+    }
+
+    /* Glowing Golden Chop Crack in the Trunk */
+    .chop-crack-glow {
+      position: absolute;
+      top: 222px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 66px;
+      height: 12px;
+      background: radial-gradient(circle, #FFFDF0 20%, #F4D499 65%, transparent 100%);
+      box-shadow: 0 0 24px 8px rgba(244, 212, 153, 0.85);
+      border-radius: 99px;
+      z-index: 6;
+      transition: transform 0.25s ease;
+    }
+
+    /* Lower Tree Stump Base */
+    .tree-stump-base {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 68px;
+      background: linear-gradient(90deg, #2A1A0E 0%, #5C3C24 38%, #734D31 55%, #24150B 100%);
+      border-radius: 4px 4px 14px 14px;
+      box-shadow: 0 14px 24px rgba(0, 0, 0, 0.6);
+      z-index: 3;
+    }
+
+    /* 3D Golden & Walnut Axe that swings in to chop the tree! */
+    .axe-3d {
+      position: absolute;
+      top: 155px;
+      right: -45px;
+      width: 110px;
+      height: 70px;
+      transform-origin: 95% 85%;
+      transform: rotate(35deg) scale(0);
+      opacity: 0;
+      z-index: 10;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.65));
+    }
+
+    .axe-3d.swinging {
+      opacity: 1;
+      animation: axeChopArc 0.52s cubic-bezier(0.22, 1.3, 0.36, 1) forwards;
+    }
+
+    @keyframes axeChopArc {
+      0% { transform: rotate(55deg) translate(35px, -25px) scale(1); }
+      55% { transform: rotate(-42deg) translate(-35px, 12px) scale(1.12); }
+      75% { transform: rotate(-32deg) translate(-28px, 10px) scale(1.05); }
+      100% { transform: rotate(25deg) translate(15px, -8px) scale(0.95); }
+    }
+
+    /* Flying Wood Chips & Golden Leaves on Each Axe Chop */
+    .wood-chip {
+      position: absolute;
+      pointer-events: none;
+      z-index: 12;
+      animation: chipFly 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes chipFly {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--cx), var(--cy)) rotate(var(--cr)) scale(0.3); opacity: 0; }
+    }
+
+    .chop-status-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.75rem;
+      color: var(--gold-bright);
+      margin-top: 8px;
+      min-height: 2.2rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    /* PHASE 3: THE REVEALED SUIT & DRESS PHOTO + "I LOVE YOU NATOULYY" */
+    .finale-reveal-showcase {
+      display: none;
+      max-width: 780px;
+      margin: 10px auto 0;
+      grid-template-columns: minmax(250px, 320px) 1fr;
+      gap: 34px;
+      align-items: center;
+      text-align: left;
+      animation: grandReveal3D 1.15s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+    }
+
+    .finale-reveal-showcase.revealed {
+      display: grid;
+    }
+
+    @keyframes grandReveal3D {
+      0% {
+        opacity: 0;
+        transform: perspective(1200px) translateY(70px) rotateY(-28deg) scale(0.72);
+        filter: brightness(1.6) blur(6px);
+      }
+      65% {
+        opacity: 1;
+        filter: brightness(1.08) blur(0px);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1200px) translateY(0) rotateY(0deg) scale(1);
+        filter: brightness(1) blur(0px);
+      }
+    }
+
+    .finale-suit-polaroid {
+      background: var(--parchment);
+      color: var(--brown-deep);
+      padding: 13px 13px 22px;
+      border-radius: 14px;
+      border: 3px solid var(--gold-bright);
+      box-shadow:
+        0 0 40px rgba(244, 212, 153, 0.65),
+        0 24px 55px rgba(0, 0, 0, 0.65);
+      transform: rotate(-2deg);
+      transition: transform 0.35s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .finale-suit-polaroid:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    .finale-suit-polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 8px;
+      display: block;
+      border: 1.5px solid var(--brown-rich);
+    }
+
+    .finale-suit-cap {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--brown-deep);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .finale-love-message {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .finale-love-message h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5.5vw, 4rem);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--gold-bright);
+      text-shadow: 0 0 24px rgba(244, 212, 153, 0.75), 0 4px 14px rgba(0, 0, 0, 0.5);
+      line-height: 1.1;
+      margin: 10px 0 14px;
+    }
+
+    .finale-love-message p {
+      font-family: 'Caveat', cursive;
+      font-size: 1.7rem;
+      color: var(--parchment);
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    /* Interactive 3-Click Tree Chop Controls for Natalie */
+    .tree-3d-wrapper {
+      cursor: pointer;
+      transition: filter 0.25s ease;
+    }
+
+    .tree-3d-wrapper:hover {
+      filter: drop-shadow(0 0 18px rgba(244, 212, 153, 0.55));
+    }
+
+    .chop-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 12px 0 8px;
+    }
+
+    .chop-hit-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(19, 36, 21, 0.78);
+      border: 1.5px solid rgba(198, 169, 120, 0.38);
+      color: var(--beige-sand);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .chop-hit-pill.done {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-line));
+      color: var(--green-deep);
+      border-color: #FFFDF0;
+      box-shadow: 0 0 18px rgba(244, 212, 153, 0.85);
+      transform: scale(1.08);
+    }
+
+    .chop-action-btn {
+      margin-top: 10px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-line));
+      color: var(--green-deep);
+      border: 2px solid #FFFDF0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 13px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(244, 212, 153, 0.65), 0 10px 24px rgba(0, 0, 0, 0.45);
+      animation: chopBtnPulse 1.6s ease-in-out infinite alternate;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .chop-action-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 0 36px rgba(244, 212, 153, 0.95), 0 14px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .chop-action-btn:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes chopBtnPulse {
+      0% { box-shadow: 0 0 16px rgba(244, 212, 153, 0.5), 0 8px 20px rgba(0,0,0,0.4); }
+      100% { box-shadow: 0 0 32px rgba(244, 212, 153, 0.95), 0 12px 28px rgba(0,0,0,0.5); }
+    }
+
+    /* =====================================================================
+       "NOT NICE" + McDONALD'S FULL-SCREEN-WIDTH INSIDE JOKE OVERLAY (NN CLICK)
+       ===================================================================== */
+    .hero-nn-crest {
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hero-nn-crest:hover, .nn-glow-badge:hover {
+      transform: scale(1.14) rotate(-4deg);
+      box-shadow: 0 0 34px rgba(255, 199, 44, 0.95), 0 0 60px rgba(218, 41, 28, 0.6);
+    }
+
+    .not-nice-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(218, 41, 28, 0.42) 0%, rgba(19, 36, 21, 0.95) 55%, rgba(10, 18, 11, 0.98) 100%);
+      backdrop-filter: blur(16px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .not-nice-overlay.active {
+      display: flex;
+      animation: notNiceScreenShake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes notNiceScreenShake {
+      0% { opacity: 0; transform: scale(1.15); }
+      15% { opacity: 1; transform: translate(-18px, 12px) rotate(-1.5deg); }
+      30% { transform: translate(16px, -14px) rotate(1.5deg); }
+      45% { transform: translate(-12px, -8px) rotate(-1deg); }
+      60% { transform: translate(12px, 10px) rotate(1deg); }
+      75% { transform: translate(-6px, 4px) rotate(-0.5deg); }
+      100% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+    }
+
+    /* Expanding shockwave rings behind NOT NICE */
+    .not-nice-shockwave {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      border: 4px solid #FFC72C;
+      box-shadow: 0 0 40px #FFC72C, inset 0 0 40px #DA291C;
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .not-nice-overlay.active .not-nice-shockwave.w1 {
+      animation: shockwaveExpand 1.8s ease-out infinite;
+    }
+    .not-nice-overlay.active .not-nice-shockwave.w2 {
+      animation: shockwaveExpand 1.8s ease-out 0.6s infinite;
+    }
+    .not-nice-overlay.active .not-nice-shockwave.w3 {
+      animation: shockwaveExpand 1.8s ease-out 1.2s infinite;
+    }
+
+    @keyframes shockwaveExpand {
+      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(6.5); opacity: 0; }
+    }
+
+    /* Rotating Sunburst Beams */
+    .not-nice-sunburst {
+      position: absolute;
+      width: 220vmax;
+      height: 220vmax;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 199, 44, 0.11) 0deg 12deg,
+        transparent 12deg 24deg,
+        rgba(218, 41, 28, 0.09) 24deg 36deg,
+        transparent 36deg 48deg
+      );
+      animation: spinSunburst 24s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spinSunburst {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* McDonald's Golden Arches Badge Container */
+    .mcd-arch-stage {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin-bottom: -10px;
+      animation: mcdBounceIn 0.7s cubic-bezier(0.18, 1.4, 0.4, 1) both;
+    }
+
+    @keyframes mcdBounceIn {
+      0% { transform: translateY(-120px) scale(0.2) rotate(-20deg); opacity: 0; }
+      70% { transform: translateY(10px) scale(1.12) rotate(4deg); opacity: 1; }
+      100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .mcd-red-pill {
+      background: linear-gradient(145deg, #E32B1E, #A8170D);
+      border: 3.5px solid #FFC72C;
+      border-radius: 34px;
+      padding: 16px 34px;
+      box-shadow:
+        0 0 40px rgba(255, 199, 44, 0.85),
+        0 0 80px rgba(218, 41, 28, 0.75),
+        inset 0 0 22px rgba(255, 199, 44, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      animation: mcdFloatGlow 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes mcdFloatGlow {
+      0% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 0 32px rgba(255, 199, 44, 0.75), 0 0 65px rgba(218, 41, 28, 0.65);
+      }
+      100% {
+        transform: translateY(-8px) scale(1.06);
+        box-shadow: 0 0 58px rgba(255, 199, 44, 1), 0 0 110px rgba(218, 41, 28, 0.95);
+      }
+    }
+
+    .mcd-arches-svg {
+      width: clamp(68px, 10vw, 115px);
+      height: auto;
+      filter: drop-shadow(0 0 18px rgba(255, 199, 44, 0.95)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+    }
+
+    .mcd-nn-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 2.8vw, 2.2rem);
+      font-weight: 700;
+      color: #FFFDF0;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    /* FULL SCREEN WIDTH (100VW) "NOT NICE" MEGATEXT */
+    .not-nice-fullwidth-banner {
+      position: relative;
+      z-index: 3;
+      width: 100vw;
+      padding: 10px 1vw;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .not-nice-megatext {
+      width: 100vw;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cormorant Garamond', 'Impact', serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: clamp(4.2rem, 19.2vw, 21rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-align: center;
+      background: linear-gradient(180deg, #FFFDF0 0%, #FFC72C 45%, #F4A000 75%, #DA291C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter:
+        drop-shadow(0 6px 0px #8B140C)
+        drop-shadow(0 14px 0px #2A1205)
+        drop-shadow(0 0 45px rgba(255, 199, 44, 0.95))
+        drop-shadow(0 0 95px rgba(218, 41, 28, 0.85));
+      animation: notNiceTextSlam 0.55s cubic-bezier(0.17, 1.45, 0.38, 1) 0.08s both,
+                 notNiceNeonPulse 1.1s ease-in-out infinite alternate;
+    }
+
+    @keyframes notNiceTextSlam {
+      0% { transform: scale(2.8) rotate(-6deg); opacity: 0; }
+      70% { transform: scale(0.94) rotate(1.5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes notNiceNeonPulse {
+      0% {
+        filter:
+          drop-shadow(0 6px 0px #8B140C)
+          drop-shadow(0 14px 0px #2A1205)
+          drop-shadow(0 0 36px rgba(255, 199, 44, 0.85))
+          drop-shadow(0 0 75px rgba(218, 41, 28, 0.7));
+      }
+      100% {
+        filter:
+          drop-shadow(0 6px 0px #8B140C)
+          drop-shadow(0 14px 0px #2A1205)
+          drop-shadow(0 0 65px rgba(255, 199, 44, 1))
+          drop-shadow(0 0 130px rgba(218, 41, 28, 1));
+      }
+    }
+
+    .not-nice-subtitle-ribbon {
+      position: relative;
+      z-index: 3;
+      width: 100vw;
+      background: linear-gradient(90deg, transparent 0%, rgba(218, 41, 28, 0.92) 15%, rgba(255, 199, 44, 0.95) 50%, rgba(218, 41, 28, 0.92) 85%, transparent 100%);
+      padding: 10px 20px;
+      margin-top: 12px;
+      text-align: center;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 900;
+      font-size: clamp(0.95rem, 2.1vw, 1.45rem);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #132415;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+      box-shadow: 0 0 35px rgba(255, 199, 44, 0.65);
+    }
+
+    .not-nice-dismiss-btn {
+      position: relative;
+      z-index: 3;
+      margin-top: 26px;
+      background: #132415;
+      color: #FFC72C;
+      border: 2px solid #FFC72C;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(255, 199, 44, 0.55);
+      transition: all 0.2s ease;
+    }
+
+    .not-nice-dismiss-btn:hover {
+      background: #FFC72C;
+      color: #132415;
+      transform: scale(1.07);
+    }
+
+    .not-nice-particle {
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      animation: notNiceParticleFly var(--dur, 1.8s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes notNiceParticleFly {
+      0% {
+        transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(0.3) rotate(0deg);
+        opacity: 1;
+      }
+      80% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -50%) translate3d(var(--tx, 200px), var(--ty, -200px), 0) scale(var(--sc, 1.3)) rotate(var(--rot, 360deg));
+        opacity: 0;
+      }
+    }
+
+    /* =====================================================================
+       ZONE 4: MOVING MEMORIES — INTERACTIVE DICE ROLLER & 4 VIDEOS
+       ===================================================================== */
+    .dice-game-box {
+      background: linear-gradient(145deg, rgba(56, 37, 22, 0.92), rgba(19, 36, 21, 0.9));
+      border: 1.5px solid var(--gold-line);
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-bottom: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .dice-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .dice-info p {
+      font-family: 'Caveat', cursive;
+      font-size: 1.4rem;
+      color: var(--beige-soft);
+    }
+
+    .dice-stage {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .dice-cube {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, var(--parchment), var(--beige-sand));
+      border: 2.5px solid var(--gold-line);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 0 10px rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--brown-deep);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+
+    .dice-cube.rolling {
+      animation: diceTumble 0.75s cubic-bezier(0.22, 1.2, 0.36, 1) infinite;
+    }
+
+    @keyframes diceTumble {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(110deg) scale(1.16) translateY(-10px); }
+      50% { transform: rotate(220deg) scale(0.95) translateY(4px); }
+      75% { transform: rotate(300deg) scale(1.12) translateY(-6px); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .toss-dice-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-bright);
+      background: var(--green-forest);
+      color: var(--gold-bright);
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .toss-dice-btn:hover {
+      background: var(--gold-line);
+      color: var(--green-deep);
+      transform: translateY(-2px);
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    .video-polaroid-card {
+      background: var(--parchment);
+      color: var(--brown-deep);
+      padding: 12px 12px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--gold-line);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .video-polaroid-card.dice-winner {
+      border: 3px solid var(--gold-bright);
+      box-shadow: 0 0 32px rgba(244, 212, 153, 0.85), 0 18px 40px rgba(0, 0, 0, 0.55);
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .video-tag-badge {
+      position: absolute;
+      top: -11px;
+      right: 14px;
+      background: var(--green-deep);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-line);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+      z-index: 4;
+    }
+
+    .video-box {
+      width: 100%;
+      aspect-ratio: 9 / 12;
+      background: #0F1A11;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1.5px solid var(--brown-rich);
+    }
+
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.4rem;
+      color: var(--brown-deep);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* =====================================================================
+       TAB 2: INTERACTIVE MATCH REPORT & CENTERED 99 FIFA DEFENDER CARD
+       ===================================================================== */
+    .scoreboard-card {
+      background: linear-gradient(135deg, rgba(19, 36, 21, 0.95), rgba(29, 53, 32, 0.92));
+      color: var(--parchment);
+      border: 1.5px solid var(--gold-line);
+      border-radius: 26px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scoreboard-league {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold-bright);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .scoreboard-teams {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      max-width: 720px;
+      margin: 0 auto 16px;
+    }
+
+    .team-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      margin-bottom: 4px;
+    }
+
+    .team-box span {
+      font-size: 0.84rem;
+      color: var(--beige-soft);
+    }
+
+    .score-pill {
+      background: rgba(198, 169, 120, 0.18);
+      padding: 10px 24px;
+      border-radius: 16px;
+      font-size: 1.9rem;
+      font-weight: 800;
+      border: 1.5px solid var(--gold-bright);
+      color: var(--gold-bright);
+      box-shadow: 0 0 22px rgba(244, 212, 153, 0.25);
+      transition: transform 0.25s ease;
+    }
+
+    .score-pill.bump {
+      animation: scoreBump 0.45s cubic-bezier(0.22, 1.5, 0.36, 1);
+    }
+
+    @keyframes scoreBump {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); box-shadow: 0 0 36px rgba(244, 212, 153, 0.85); }
+    }
+
+    .live-match-tickers {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .match-stat-chip {
+      background: rgba(56, 37, 22, 0.85);
+      border: 1px solid rgba(198, 169, 120, 0.45);
+      color: var(--parchment);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .match-stat-chip strong {
+      color: var(--gold-bright);
+      font-size: 0.95rem;
+      margin-left: 4px;
+    }
+
+    .match-clock {
+      display: inline-block;
+      background: var(--gold-line);
+      color: var(--green-deep);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 16px;
+      border-radius: 999px;
+    }
+
+    /* CENTERPIECE STAGE FOR THE 99 DEFENDER FIFA CARD IN THE MIDDLE */
+    .fifa-center-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 34px;
+      padding: 32px 20px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(244, 212, 153, 0.22) 0%, rgba(56, 37, 22, 0.82) 52%, rgba(19, 36, 21, 0.92) 100%);
+      border: 1.5px solid var(--gold-line);
+      border-radius: 28px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fifa-stage-spotlight {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent 0deg, rgba(244, 212, 153, 0.16) 30deg, transparent 60deg, rgba(244, 212, 153, 0.14) 120deg, transparent 180deg, rgba(244, 212, 153, 0.16) 240deg, transparent 300deg, rgba(244, 212, 153, 0.14) 330deg, transparent 360deg);
+      animation: spinSunburst 22s linear infinite;
+      pointer-events: none;
+    }
+
+    .defender-card-wrap {
+      position: relative;
+      z-index: 2;
+      perspective: 1200px;
+      margin: 10px auto 18px;
+    }
+
+    .defender-card {
+      width: min(360px, 90vw);
+      margin: 0 auto;
+      background: linear-gradient(160deg, #FBF3E4 0%, #E5CFA8 52%, #C9AD7C 100%);
+      border: 3px solid var(--gold-bright);
+      border-radius: 26px;
+      padding: 24px 22px;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        0 0 36px rgba(244, 212, 153, 0.45),
+        inset 0 0 18px rgba(255, 255, 255, 0.65);
+      text-align: center;
+      color: var(--brown-deep);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .defender-card::before {
+      content: "";
+      position: absolute;
+      inset: -60%;
+      background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%);
+      transform: translateX(-80%) rotate(15deg);
+      transition: transform 0.75s ease;
+      pointer-events: none;
+    }
+
+    .defender-card:hover::before,
+    .defender-card.walkout-flare::before {
+      transform: translateX(80%) rotate(15deg);
+    }
+
+    .defender-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.65),
+        0 0 52px rgba(244, 212, 153, 0.8),
+        inset 0 0 24px rgba(255, 255, 255, 0.8);
+    }
+
+    .defender-card.walkout-flare {
+      animation: fifaWalkoutPulse 0.95s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    @keyframes fifaWalkoutPulse {
+      0% { transform: scale(0.88) rotateY(-18deg); }
+      50% { transform: scale(1.08) rotateY(8deg); box-shadow: 0 0 85px rgba(244, 212, 153, 1); }
+      100% { transform: scale(1) rotateY(0deg); }
+    }
+
+    .card-top-rating {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .ovr-badge {
+      background: var(--green-deep);
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold-line);
+      padding: 8px 14px;
+      border-radius: 12px;
+      text-align: left;
+      line-height: 1.1;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .ovr-badge strong {
+      font-size: 1.75rem;
+      display: block;
+    }
+
+    .ovr-badge span {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+    }
+
+    .defender-photo {
+      width: 176px;
+      height: 176px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 4px solid var(--brown-rich);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3), 0 0 0 3px var(--gold-line);
+      overflow: hidden;
+      background: var(--parchment);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .defender-photo:hover {
+      transform: scale(1.05);
+    }
+
+    .defender-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .defender-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: var(--brown-deep);
+    }
+
+    .defender-role {
+      font-size: 0.78rem;
+      color: var(--brown-warm);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .stat-list {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .stat-row {
+      font-size: 0.84rem;
+      padding: 5px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .stat-row:hover, .stat-row.active-stat {
+      background: rgba(19, 36, 21, 0.12);
+      transform: translateX(4px);
+    }
+
+    .stat-label-line {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-bar-bg {
+      height: 8px;
+      background: rgba(56, 37, 22, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      background: var(--green-forest);
+      border-radius: 999px;
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Interactive PlayStyle+ Badges & Stat Inspector under the Centered Card */
+    .playstyles-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .playstyle-badge {
+      background: linear-gradient(135deg, var(--brown-deep), var(--green-deep));
+      color: var(--gold-bright);
+      border: 1.5px solid var(--gold-line);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .playstyle-badge:hover, .playstyle-badge.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-line));
+      color: var(--green-deep);
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 0 22px rgba(244, 212, 153, 0.7);
+    }
+
+    .card-scout-popup {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: rgba(19, 36, 21, 0.9);
+      border: 1.5px solid var(--gold-line);
+      color: var(--parchment);
+      text-align: center;
+      font-size: 0.94rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+    }
+
+    /* INTERACTIVE 1V1 PITCH & PENALTY SHOOTOUT ARENA */
+    .penalty-box {
+      background: linear-gradient(180deg, rgba(19, 36, 21, 0.94), rgba(29, 53, 32, 0.92));
+      border: 1.5px solid var(--gold-line);
+      border-radius: 26px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      margin-bottom: 30px;
+    }
+
+    .penalty-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.05rem;
+      margin-bottom: 6px;
+      color: var(--gold-bright);
+    }
+
+    /* Visual Interactive Goalmouth & Pitch */
+    .interactive-pitch {
+      position: relative;
+      max-width: 660px;
+      height: 250px;
+      margin: 20px auto 18px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(38, 72, 41, 0.92) 0px,
+          rgba(38, 72, 41, 0.92) 44px,
+          rgba(31, 60, 34, 0.92) 44px,
+          rgba(31, 60, 34, 0.92) 88px
+        );
+      border: 2px solid rgba(244, 212, 153, 0.65);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.55);
+      user-select: none;
+    }
+
+    /* Penalty Box Lines */
+    .pitch-box-line {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78%;
+      height: 155px;
+      border: 2px solid rgba(245, 238, 224, 0.35);
+      border-top: none;
+      pointer-events: none;
+    }
+
+    /* The Goalpost Frame */
+    .goal-frame {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(440px, 84%);
+      height: 118px;
+      border: 5px solid #FFFDF0;
+      border-bottom: 2px dashed rgba(255, 253, 240, 0.45);
+      border-radius: 6px 6px 0 0;
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0 8px, transparent 8px 16px),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.08) 0 8px, transparent 8px 16px),
+        rgba(10, 20, 12, 0.55);
+      box-shadow: 0 0 22px rgba(255, 253, 240, 0.3);
+    }
+
+    .goal-frame.goal-scored-glow {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 45px rgba(244, 212, 153, 0.95), inset 0 0 30px rgba(244, 212, 153, 0.5);
+    }
+
+    /* Clickable Target Zones Inside the Goal */
+    .goal-target-btn {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px dashed var(--gold-bright);
+      background: rgba(19, 36, 21, 0.68);
+      color: var(--gold-bright);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+      z-index: 4;
+    }
+
+    .goal-target-btn:hover {
+      background: var(--gold-bright);
+      color: var(--green-deep);
+      transform: scale(1.2);
+      box-shadow: 0 0 16px rgba(244, 212, 153, 0.9);
+    }
+
+    .goal-target-btn.tl { top: 8px; left: 10px; }
+    .goal-target-btn.tr { top: 8px; right: 10px; }
+    .goal-target-btn.bl { bottom: 6px; left: 14px; }
+    .goal-target-btn.br { bottom: 6px; right: 14px; }
+    .goal-target-btn.mid { top: 34px; left: calc(50% - 19px); }
+
+    /* Animated 99 Defender Natoulaa Avatar on the Goal Line */
+    .pitch-defender-avatar {
+      position: absolute;
+      top: 72px;
+      left: 50%;
+      transform: translate(-50%, 0);
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: top 0.38s cubic-bezier(0.22, 1.3, 0.36, 1), left 0.38s cubic-bezier(0.22, 1.3, 0.36, 1), transform 0.38s ease;
+      pointer-events: none;
+    }
+
+    .pitch-defender-avatar .def-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-bright);
+      overflow: hidden;
+      background: var(--brown-deep);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), 0 0 16px rgba(244, 212, 153, 0.65);
+    }
+
+    .pitch-defender-avatar .def-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .pitch-defender-avatar .def-tag {
+      background: var(--brown-deep);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-line);
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: -6px;
+      white-space: nowrap;
+    }
+
+    /* Animated Football on the Penalty Spot */
+    .pitch-ball {
+      position: absolute;
+      top: 196px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2rem;
+      z-index: 7;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+      transition: top 0.42s cubic-bezier(0.2, 0.9, 0.3, 1), left 0.42s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.42s ease;
+      cursor: pointer;
+    }
+
+    .shot-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+
+    .shot-btn {
+      background: var(--brown-rich);
+      color: var(--parchment);
+      border: 1px solid var(--gold-line);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .shot-btn:hover {
+      background: var(--gold-line);
+      color: var(--green-deep);
+      transform: translateY(-2px);
+    }
+
+    .shot-btn.golden-shot {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-line));
+      color: var(--green-deep);
+      font-weight: 800;
+      box-shadow: 0 0 18px rgba(244, 212, 153, 0.5);
+    }
+
+    .shot-result {
+      min-height: 58px;
+      max-width: 640px;
+      margin: 12px auto 0;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: rgba(56, 37, 22, 0.88);
+      border: 1.5px solid rgba(198, 169, 120, 0.45);
+      color: var(--parchment);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.96rem;
+      line-height: 1.45;
+    }
+
+    /* TWO-COLUMN INTERACTIVE EXTRAS: REFEREE/VAR BOOTH + PRESS CONFERENCE */
+    .match-extras-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .interactive-extra-card {
+      background: rgba(19, 36, 21, 0.9);
+      border: 1.5px solid var(--gold-line);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .interactive-extra-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .interactive-extra-card p.extra-sub {
+      color: var(--beige-sand);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .ref-cards-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .ref-action-btn {
+      flex: 1 1 130px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(198, 169, 120, 0.45);
+      background: rgba(56, 37, 22, 0.85);
+      color: var(--parchment);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .ref-action-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-bright);
+      background: var(--brown-warm);
+    }
+
+    .ref-verdict-box, .press-answer-box {
+      background: rgba(56, 37, 22, 0.82);
+      border: 1px solid rgba(198, 169, 120, 0.4);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--parchment);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+    }
+
+    .press-q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .press-q-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(198, 169, 120, 0.35);
+      background: rgba(56, 37, 22, 0.72);
+      color: var(--parchment);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .press-q-btn:hover, .press-q-btn.active {
+      background: var(--gold-line);
+      color: var(--green-deep);
+      transform: translateX(4px);
+    }
+
+    /* =====================================================================
+       FC BARCELONA (BLAUGRANA) EFFECT, GABY STRIKER AVATAR & MESSI GOAL POPUP
+       ===================================================================== */
+    .barca-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #A50044 0%, #004D98 100%);
+      border: 1.5px solid #EDBB00;
+      color: #FFFDF0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: 0 0 18px rgba(165, 0, 68, 0.65), 0 0 28px rgba(0, 77, 152, 0.65);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .barca-badge-pill:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 28px rgba(237, 187, 0, 0.9), 0 0 42px rgba(165, 0, 68, 0.85);
+    }
+
+    /* Blaugrana Glow Effect on the Center Card Stage & Pitch */
+    .fifa-center-stage.barca-mode {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(237, 187, 0, 0.24) 0%, rgba(165, 0, 68, 0.52) 45%, rgba(0, 77, 152, 0.68) 85%, rgba(14, 24, 38, 0.95) 100%);
+      border-color: #EDBB00;
+      box-shadow: 0 0 45px rgba(165, 0, 68, 0.55), 0 0 70px rgba(0, 77, 152, 0.55);
+    }
+
+    .fifa-center-stage.barca-mode .fifa-stage-spotlight {
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(165, 0, 68, 0.25) 0deg 20deg,
+        rgba(0, 77, 152, 0.25) 20deg 40deg,
+        rgba(237, 187, 0, 0.18) 40deg 45deg
+      );
+    }
+
+    .barca-stripes-bar {
+      height: 6px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #A50044 0px,
+        #A50044 28px,
+        #004D98 28px,
+        #004D98 56px,
+        #EDBB00 56px,
+        #EDBB00 60px
+      );
+      border-radius: 99px;
+      margin: 10px 0 14px;
+      box-shadow: 0 0 14px rgba(237, 187, 0, 0.55);
+    }
+
+    .barca-confetti-dot {
+      position: absolute;
+      z-index: 25;
+      pointer-events: none;
+      animation: barcaConfettiBurst 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes barcaConfettiBurst {
+      0% { transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(0.3) rotate(0deg); opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translate(-50%, -50%) translate3d(var(--bx, 120px), var(--by, -120px), 0) scale(1.15) rotate(var(--br, 360deg)); opacity: 0; }
+    }
+
+    /* Gaby's Striker Photo Shooting the Football */
+    .pitch-striker-avatar {
+      position: absolute;
+      bottom: 8px;
+      left: calc(50% - 56px);
+      transform: translate(-50%, 0);
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1.4, 0.36, 1), left 0.28s ease, bottom 0.28s ease;
+    }
+
+    .pitch-striker-avatar .striker-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3px solid #EDBB00;
+      overflow: hidden;
+      background: #004D98;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6), 0 0 18px rgba(165, 0, 68, 0.75);
+    }
+
+    .pitch-striker-avatar .striker-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pitch-striker-avatar .striker-tag {
+      background: linear-gradient(90deg, #A50044, #004D98);
+      color: #FFFDF0;
+      border: 1px solid #EDBB00;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: -6px;
+      white-space: nowrap;
+    }
+
+    .pitch-striker-avatar.striker-kicking {
+      left: calc(50% - 16px);
+      bottom: 34px;
+      transform: translate(-50%, 0) rotate(14deg) scale(1.14);
+    }
+
+    /* Lionel Messi Goal Celebration Popup inside the Pitch */
+    .messi-goal-popup {
+      position: absolute;
+      inset: 10px;
+      z-index: 20;
+      background: linear-gradient(135deg, rgba(165, 0, 68, 0.94) 0%, rgba(0, 77, 152, 0.94) 100%);
+      border: 3px solid #EDBB00;
+      border-radius: 16px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 14px 20px;
+      box-shadow: 0 0 45px rgba(237, 187, 0, 0.9), inset 0 0 30px rgba(237, 187, 0, 0.35);
+      animation: messiPopIn 0.45s cubic-bezier(0.18, 1.4, 0.36, 1) both;
+    }
+
+    .messi-goal-popup.show {
+      display: flex;
+    }
+
+    @keyframes messiPopIn {
+      0% { transform: scale(0.4) rotate(-6deg); opacity: 0; }
+      75% { transform: scale(1.06) rotate(2deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .messi-photo-frame {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 3.5px solid #EDBB00;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 0 24px rgba(237, 187, 0, 0.95);
+      background: #0B192C;
+    }
+
+    .messi-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    .messi-goal-text {
+      text-align: left;
+      color: #FFFDF0;
+    }
+
+    .messi-goal-text .messi-tag {
+      display: inline-block;
+      background: #EDBB00;
+      color: #0B132B;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .messi-goal-text h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800;
+      color: #FFFDF0;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+      line-height: 1.05;
+      margin-bottom: 4px;
+    }
+
+    .messi-goal-text p {
+      font-size: 0.88rem;
+      color: #FFE8A3;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       NATOULLL'S VALUABLE THINGS SHELF (MOLTO THE CAT, OWALA, "THE TV" LAPTOP)
+       ===================================================================== */
+    .essentials-shelf {
+      background: linear-gradient(145deg, rgba(56, 37, 22, 0.9), rgba(19, 36, 21, 0.92));
+      border: 1.5px solid var(--gold-line);
+      border-radius: 24px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
+      text-align: center;
+    }
+
+    .essentials-shelf-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .essentials-shelf-sub {
+      font-size: 0.86rem;
+      color: var(--beige-sand);
+      margin-bottom: 16px;
+    }
+
+    .essentials-cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .essential-item-card {
+      background: rgba(19, 36, 21, 0.82);
+      border: 1.5px solid rgba(198, 169, 120, 0.45);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .essential-item-card:hover, .essential-item-card.active-item {
+      transform: translateY(-4px) scale(1.02);
+      border-color: var(--gold-bright);
+      background: rgba(56, 37, 22, 0.92);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 22px rgba(244, 212, 153, 0.35);
+    }
+
+    .essential-icon-bubble {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--brown-warm), var(--brown-deep));
+      border: 2px solid var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(244, 212, 153, 0.35);
+    }
+
+    .essential-text h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--parchment);
+      margin-bottom: 2px;
+    }
+
+    .essential-text p {
+      font-size: 0.8rem;
+      color: var(--beige-soft);
+      line-height: 1.35;
+    }
+
+    .essential-toast {
+      margin-top: 14px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      background: rgba(56, 37, 22, 0.88);
+      border: 1px solid rgba(244, 212, 153, 0.5);
+      color: var(--gold-bright);
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      display: none;
+    }
+
+    .essential-toast.show {
+      display: block;
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    /* =====================================================================
+       COLD & ICY "END IN A DRAW WITH HANDSHAKES" & "THE WINNER TAKES IT ALL"
+       ===================================================================== */
+    .icy-draw-section {
+      margin-top: 38px;
+      padding-top: 28px;
+      border-top: 1px dashed rgba(168, 216, 240, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .icy-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .icy-handshake-btn, .winner-takes-all-btn {
+      position: relative;
+      padding: 16px 32px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(165, 215, 238, 0.16) 0%, rgba(88, 138, 172, 0.28) 50%, rgba(28, 52, 74, 0.65) 100%);
+      backdrop-filter: blur(12px);
+      border: 2px solid #B8E6FF;
+      color: #E6F7FF;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow:
+        0 0 24px rgba(152, 218, 255, 0.45),
+        0 12px 32px rgba(5, 15, 28, 0.65),
+        inset 0 0 18px rgba(210, 242, 255, 0.35);
+      transition: all 0.35s ease;
+    }
+
+    .icy-handshake-btn:hover, .winner-takes-all-btn:hover {
+      background: linear-gradient(135deg, rgba(190, 232, 252, 0.3) 0%, rgba(110, 168, 204, 0.45) 50%, rgba(36, 66, 94, 0.8) 100%);
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+      box-shadow:
+        0 0 42px rgba(176, 230, 255, 0.85),
+        0 0 80px rgba(112, 188, 232, 0.45),
+        inset 0 0 24px rgba(230, 248, 255, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .winner-not-me-reveal {
+      display: none;
+      padding: 18px 36px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(14, 24, 36, 0.94), rgba(8, 15, 23, 0.98));
+      border: 1.5px solid rgba(184, 230, 255, 0.55);
+      color: #E6F7FF;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3.8vw, 2.7rem);
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(140, 198, 235, 0.35), 0 16px 40px rgba(0, 0, 0, 0.75);
+      animation: coldScoreboardFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .winner-not-me-reveal.show {
+      display: block;
+    }
+
+    /* WHEN COLD DRAW MODE IS ACTIVATED: ALL JOKES DIE & ONLY 99-99 SCOREBOARD REMAINS */
+    body.cold-draw-mode {
+      background: radial-gradient(circle at 50% 45%, #111E2B 0%, #091119 60%, #05090E 100%) !important;
+      color: #D6E8F5 !important;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: background 1.2s ease;
+    }
+
+    body.cold-draw-mode .ceiling-lights,
+    body.cold-draw-mode #snowfallLayer,
+    body.cold-draw-mode .botanical-backdrop,
+    body.cold-draw-mode .top-nav,
+    body.cold-draw-mode #panelStory,
+    body.cold-draw-mode .fifa-center-stage,
+    body.cold-draw-mode .penalty-box,
+    body.cold-draw-mode .match-extras-grid,
+    body.cold-draw-mode .icy-draw-section,
+    body.cold-draw-mode .live-match-tickers,
+    body.cold-draw-mode .team-box span {
+      display: none !important;
+    }
+
+    body.cold-draw-mode #panelFootball {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto !important;
+      padding: 24px !important;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.cold-draw-mode .scoreboard-card {
+      width: 100%;
+      margin: 0 auto !important;
+      padding: 54px 36px !important;
+      background: linear-gradient(145deg, rgba(16, 28, 40, 0.92), rgba(9, 17, 26, 0.96)) !important;
+      border: 1.5px solid rgba(176, 218, 245, 0.45) !important;
+      box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.85),
+        0 0 55px rgba(140, 198, 235, 0.18),
+        inset 0 0 30px rgba(176, 218, 245, 0.08) !important;
+      animation: coldScoreboardFadeIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes coldScoreboardFadeIn {
+      0% { opacity: 0; transform: scale(0.94); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    body.cold-draw-mode .scoreboard-league {
+      color: #96B8D0 !important;
+      letter-spacing: 0.24em !important;
+    }
+
+    body.cold-draw-mode .team-box h3 {
+      color: #E2EFF8 !important;
+      font-size: 2rem !important;
+    }
+
+    body.cold-draw-mode .score-pill {
+      background: rgba(160, 208, 238, 0.12) !important;
+      border: 2px solid #B8E2FC !important;
+      color: #EAF7FF !important;
+      font-size: clamp(2.4rem, 5vw, 3.4rem) !important;
+      padding: 14px 36px !important;
+      box-shadow: 0 0 35px rgba(168, 220, 255, 0.32) !important;
+      letter-spacing: 0.06em;
+    }
+
+    body.cold-draw-mode .match-clock {
+      background: rgba(160, 208, 238, 0.16) !important;
+      color: #C2E0F4 !important;
+      border: 1px solid rgba(176, 218, 245, 0.4);
+      font-size: 0.88rem !important;
+      padding: 7px 22px !important;
+      margin-top: 8px;
+    }
+
+    /* =====================================================================
+       3D FLIPPABLE POLAROID LIGHTBOX (FULL NATURAL IMAGE RATIO)
+       ===================================================================== */
+    .polaroid-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 24, 15, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .polaroid-modal.open {
+      display: flex;
+    }
+
+    .flip-scene {
+      width: min(440px, 94vw);
+      height: min(540px, 86vh);
+      perspective: 1400px;
+      position: relative;
+    }
+
+    .flip-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.34, 1.2, 0.3, 1);
+    }
+
+    .flip-card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--parchment);
+      color: var(--brown-deep);
+      border-radius: 12px;
+      padding: 16px 16px 22px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+      border: 2px solid var(--gold-line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flip-face.front img {
+      width: 100%;
+      height: calc(100% - 82px);
+      object-fit: contain;
+      border-radius: 6px;
+      background: #1A291C;
+    }
+
+    .flip-face.back {
+      transform: rotateY(180deg);
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent 0px,
+          transparent 31px,
+          rgba(74, 51, 33, 0.15) 31px,
+          rgba(74, 51, 33, 0.15) 32px
+        ),
+        var(--parchment);
+      padding: 36px 26px 22px;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-stamp {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--parchment);
+      background: var(--green-forest);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      display: inline-block;
+    }
+
+    .back-handwriting {
+      font-family: 'Caveat', cursive;
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--brown-deep);
+      margin-bottom: 24px;
+    }
+
+    .modal-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .flip-btn {
+      flex: 1;
+      background: var(--green-forest);
+      color: var(--parchment);
+      border: 1px solid var(--gold-line);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .nav-arrow-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--brown-rich);
+      background: var(--beige-soft);
+      color: var(--brown-deep);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .close-modal-btn {
+      position: absolute;
+      top: -16px;
+      right: -16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-line);
+      background: var(--brown-rich);
+      color: var(--parchment);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    @media (max-width: 768px) {
+      .football-grid, .scoreboard-teams, .reel-projector-stage, .finale-reveal-showcase {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .finale-love-message {
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DRAPED WARM EDISON FAIRY LIGHTS ACROSS THE TOP CEILING -->
+  <div class="ceiling-lights" aria-hidden="true">
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div>
+  </div>
+
+  <!-- FALLING LEAVES & MINI PHOTO LOCKETS -->
+  <div id="snowfallLayer"></div>
+
+  <!-- ORGANIC BOTANICAL DARK GREEN, BROWN & SAND WAVE ARTWORK -->
+  <div class="botanical-backdrop">
+    <svg viewBox="0 0 1440 1024" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1440" height="1024" fill="#473222"/>
+      <path d="M0 0 H680 C740 160, 880 260, 760 430 C640 600, 340 490, 180 650 C90 740, 40 760, 0 770 Z" fill="#162818"/>
+      <path d="M725 0 C790 175, 930 285, 800 465 C670 645, 370 525, 200 695 C100 795, 45 810, 0 820" fill="none" stroke="#C6A978" stroke-width="2.5" opacity="0.8"/>
+      <path d="M1080 0 H1440 V680 C1260 660, 1020 530, 990 360 C960 190, 1110 110, 1080 0 Z" fill="#C5B39B"/>
+      <path d="M0 560 C180 570, 260 720, 440 780 C620 840, 680 940, 590 1024 H0 Z" fill="#C5B39B"/>
+      <path d="M1440 560 V1024 H560 C610 860, 780 820, 980 730 C1180 640, 1280 590, 1440 560 Z" fill="#162818"/>
+      <path d="M1440 595 C1290 625, 1190 675, 1000 765 C800 855, 650 890, 600 1024" fill="none" stroke="#C6A978" stroke-width="2.5" opacity="0.8"/>
+      <g fill="#3A4F33" opacity="0.72">
+        <path d="M0 70 Q160 110 340 210" stroke="#3A4F33" stroke-width="3" fill="none"/>
+        <path d="M110 95 C140 55, 195 55, 215 95 C175 110, 135 110, 110 95 Z"/>
+        <path d="M185 130 C230 95, 290 105, 315 150 C265 160, 215 150, 185 130 Z"/>
+        <path d="M140 120 C130 165, 165 215, 210 235 C205 185, 175 145, 140 120 Z"/>
+      </g>
+      <g fill="#473222" opacity="0.85">
+        <path d="M1440 490 Q1310 380 1230 230" stroke="#473222" stroke-width="3" fill="none"/>
+        <path d="M1340 390 C1285 385, 1240 355, 1220 315 C1270 310, 1315 340, 1340 390 Z"/>
+        <path d="M1365 345 C1355 290, 1375 240, 1410 210 C1415 260, 1395 310, 1365 345 Z"/>
+      </g>
+    </svg>
+  </div>
+  <div class="grain-overlay"></div>
+
+  <!-- =====================================================================
+       "NOT NICE" + McDONALD'S FULL-SCREEN-WIDTH INSIDE JOKE OVERLAY (CLICK NN)
+       ===================================================================== -->
+  <div class="not-nice-overlay" id="notNiceOverlay" onclick="closeNotNiceEasterEgg()">
+    <div class="not-nice-sunburst"></div>
+    <div class="not-nice-shockwave w1"></div>
+    <div class="not-nice-shockwave w2"></div>
+    <div class="not-nice-shockwave w3"></div>
+    <div id="notNiceParticleLayer"></div>
+
+    <!-- McDonald's Golden Arches Logo + NN Crest -->
+    <div class="mcd-arch-stage" onclick="event.stopPropagation(); spawnNotNiceExplosion(32)">
+      <div class="mcd-red-pill" title="Click for even more McDonald's & NOT NICE effects! 🍟">
+        <!-- Iconic McDonald's Golden Arches SVG -->
+        <svg class="mcd-arches-svg" viewBox="0 0 240 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 178 C22 72, 46 14, 74 14 C98 14, 114 58, 120 144 C126 58, 142 14, 166 14 C194 14, 218 72, 218 178 H190 C190 92, 178 44, 164 44 C150 44, 136 92, 134 178 H106 C104 92, 90 44, 76 44 C62 44, 50 92, 50 178 H22 Z" fill="url(#mcdGoldGrad)" stroke="#FFFDF0" stroke-width="3.5" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="mcdGoldGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFF59D"/>
+              <stop offset="40%" stop-color="#FFC72C"/>
+              <stop offset="100%" stop-color="#E69A00"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="mcd-nn-tag">NN • I'M LOVIN' IT? NO...</span>
+      </div>
+    </div>
+
+    <!-- FULL WIDTH OF THE SCREEN (100VW) "NOT NICE" -->
+    <div class="not-nice-fullwidth-banner">
+      <h1 class="not-nice-megatext">NOT NICE</h1>
+    </div>
+
+    <button class="not-nice-dismiss-btn" onclick="closeNotNiceEasterEgg()">
+      🍟 Okay Okay, Back to Our Story (Click Anywhere) ✨
+    </button>
+  </div>
+
+  <!-- PROFILE PICTURE SPOTLIGHT MODAL (WHEN CLICKING HER PP BESIDE NN) -->
+  <div class="diva-spotlight-modal" id="divaSpotlightModal" onclick="closeDivaSpotlight()">
+    <div class="diva-spotlight-card" onclick="event.stopPropagation()">
+      <button class="close-modal-btn" onclick="closeDivaSpotlight()">✕</button>
+      <img src="photos/WhatsApp Image 2026-11-26 at 5.54.34 PM.jpeg" alt="Natoulll" />
+      <div class="diva-spotlight-title">Natoulll ✨🤎</div>
+    </div>
+  </div>
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="top-nav">
+    <div class="nn-diva-pair">
+      <div class="nn-glow-badge" onclick="triggerNotNiceEasterEgg(event)" title="Click NN for a surprise! 👀🍟">NN</div>
+      <div class="diva-pp-badge" onclick="openDivaSpotlight(event)" title="Click to view full size! ✨">
+        <img src="photos/WhatsApp Image 2026-11-26 at 5.54.34 PM.jpeg" alt="Natoulll PP" />
+      </div>
+    </div>
+
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" id="tabBtnStory" onclick="switchMainTab('story')">
+        🌿 Our Story &amp; Your Birthday
+      </button>
+      <button class="tab-btn" id="tabBtnFootball" onclick="switchMainTab('football')">
+        ⚽ The Match Report (Defender Card)
+      </button>
+    </div>
+
+    <button class="snow-toggle-btn" id="snowToggleBtn" onclick="toggleLeafSnowfall()">
+      🍂 Falling Leaves &amp; Photos: ON
+    </button>
+  </nav>
+
+  <!-- =====================================================================
+       TAB 1: OUR STORY & YOUR BIRTHDAY
+       ===================================================================== -->
+  <main class="tab-panel active" id="panelStory">
+
+    <header class="hero-plaque">
+      <div class="hero-crest-pair">
+        <div class="hero-nn-crest" onclick="triggerNotNiceEasterEgg(event)" title="Click NN! 👀🍟"><span>NN</span></div>
+        <div class="hero-diva-pp" onclick="openDivaSpotlight(event)" title="Click to view full size! ✨">
+          <img src="photos/WhatsApp Image 2026-11-26 at 5.54.34 PM.jpeg" alt="Natoulll PP" />
+        </div>
+      </div>
+      <span class="hero-eyebrow">Happy Birthday Natoulaa 🌿🤎</span>
+      <h1>Our Story &amp; <em>Your Birthday</em></h1>
+      <p>Every outfit, every coffee cup, and every memory with you, Natoo — open any pack below to hang our pictures on the clothesline!</p>
+    </header>
+
+    <div class="workspace-card">
+      <!-- 1. THE SWINGING CLOTHESLINE -->
+      <div class="zone-header">
+        <div class="zone-title">
+          <h2>1. The Swinging Clothesline</h2>
+          <span class="zone-badge"><span id="hungCount">0</span> hung in your story order</span>
+        </div>
+        <div class="zone-actions">
+          <button class="cozy-btn green-accent" onclick="hangAllOnClothesline()">📌 Hang All Memories</button>
+          <button class="cozy-btn" onclick="returnAllToTable()">↩ Clear Clothesline</button>
+        </div>
+      </div>
+
+      <div class="clothesline-zone" id="clotheslineDropZone">
+        <!-- Gentle warm fairy bulbs & subtle glitters along the clothesline twine -->
+        <div class="clothesline-lights-garland" aria-hidden="true">
+          <span class="line-fairy-bulb"></span>
+          <span class="line-glitter-spark">✦</span>
+          <span class="line-fairy-bulb"></span>
+          <span class="line-glitter-spark">✧</span>
+          <span class="line-fairy-bulb"></span>
+          <span class="line-glitter-spark">✦</span>
+          <span class="line-fairy-bulb"></span>
+          <span class="line-glitter-spark">✧</span>
+          <span class="line-fairy-bulb"></span>
+          <span class="line-glitter-spark">✦</span>
+          <span class="line-fairy-bulb"></span>
+          <span class="line-glitter-spark">✧</span>
+          <span class="line-fairy-bulb"></span>
+        </div>
+        <div class="twine-line" id="twineContainer"></div>
+      </div>
+
+      <!-- 2. OUTFIT & DAY CARD PACKS (NEAT GRID) + SCATTER / GIANT HEART TABLE -->
+      <div class="zone-header">
+        <div class="zone-title">
+          <h2>2. Our Memory Packs &amp; Table</h2>
+          <span class="zone-badge"><span id="tableCount">42</span> left to hang</span>
+        </div>
+        <div class="zone-actions">
+          <button class="cozy-btn active" id="btnViewPacks" onclick="setTableLayout('packs')">
+            🗂️ Neat Grid (Outfit Packs &amp; Memories)
+          </button>
+          <button class="cozy-btn" id="btnViewScatter" onclick="setTableLayout('scatter')">
+            🎲 Scatter Table
+          </button>
+          <button class="cozy-btn" id="btnViewHeart" onclick="setTableLayout('heart')">
+            🤎 Giant Heart Formation
+          </button>
+        </div>
+      </div>
+
+      <!-- 2A: NEAT GRID OF OUTFIT / DAY PACKS + STANDALONE COFFEE INVITATION MEMORY -->
+      <div class="packs-grid-wrapper active" id="packsGridWrapper">
+        <div class="opened-pack-drawer" id="openedPackDrawer">
+          <div class="opened-pack-top">
+            <div>
+              <h3 id="openedPackTitle">Pack 01</h3>
+              <p id="openedPackSubtitle">Click "📌 Hang on Clothesline" or drag any picture up to the Swinging Clothesline above!</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="cozy-btn green-accent" id="hangEntirePackBtn">📌 Hang Entire Pack on Clothesline</button>
+              <button class="cozy-btn" onclick="closePackDrawer()">✕ Close Pack</button>
+            </div>
+          </div>
+          <div class="opened-pack-cards" id="openedPackCards"></div>
+        </div>
+
+        <div class="packs-grid" id="packsGrid"></div>
+      </div>
+
+      <!-- 2B: SCATTER & GIANT HEART TABLE -->
+      <div class="scatter-table-board" id="scatterTableBoard"></div>
+    </div>
+
+    <!-- 3. AUTOMATIC VINTAGE 35MM FILM REEL RECAP (WITH SPECIAL FINALE WHEN REEL FINISHES!) -->
+    <div class="film-recap-card">
+      <div class="zone-header">
+        <div class="zone-title">
+          <h2>3. Live Vintage Film Reel Recap 🎞️</h2>
+          <span class="zone-badge" id="reelStatusBadge">Recaps the exact order you hang on the clothesline</span>
+        </div>
+        <div class="zone-actions">
+          <button class="cozy-btn green-accent" id="btnPlayReelRecap" onclick="playOrResumeReel()">
+            ▶ Play Reel
+          </button>
+          <button class="cozy-btn" id="btnPauseReelRecap" onclick="pauseReelRecap()" disabled style="opacity:0.5;">
+            ⏸ Pause Reel
+          </button>
+          <button class="cozy-btn" onclick="restartReelRecap()">
+            ⏮ Restart
+          </button>
+        </div>
+      </div>
+
+      <!-- Smooth Reel Progress Bar -->
+      <div class="reel-progress-bar-wrap">
+        <div class="reel-progress-fill" id="reelProgressFill"></div>
+      </div>
+
+      <!-- Dynamic Clip-to-Clip Cinema Projector Spotlight Stage -->
+      <div class="reel-projector-stage" id="reelProjectorStage"></div>
+
+      <div class="film-strip-container" id="filmStripBox">
+        <div class="film-sprockets"></div>
+        <div class="film-recap-track" id="filmRecapTrack"></div>
+        <div class="film-sprockets"></div>
+      </div>
+
+      <!-- HIDDEN UNTIL THE REEL FINISHES! INTERACTIVE 3-CLICK 3D TREE CHOPPING -> SUIT & DRESS PHOTO + "I love you Natoulyy" -->
+      <div class="reel-finale-banner" id="reelFinaleBanner">
+        <!-- Phase 1 & 2: Interactive 3D Botanical Oak Tree & Golden Axe Chop Stage (Natalie chops it in 3 clicks!) -->
+        <div class="tree-chop-stage" id="treeChopStage">
+          <span class="hero-eyebrow">End of the Reel • Grab the Golden Axe, Natoulaa! 🌿🪓</span>
+          <div class="tree-3d-wrapper" id="tree3DWrapper" onclick="handleNatalieTreeChop()" title="Tap or click 3 times to chop the tree!">
+            <div class="tree-upper-part">
+              <div class="canopy-layer c1"></div>
+              <div class="canopy-layer c2"></div>
+              <div class="canopy-layer c3"></div>
+              <div class="tree-trunk-upper">
+                <span class="trunk-nn-carving">NN</span>
+              </div>
+            </div>
+            <div class="chop-crack-glow" id="chopCrackGlow"></div>
+            <div class="tree-stump-base"></div>
+
+            <!-- 3D Golden & Walnut Lumberjack Axe SVG -->
+            <svg class="axe-3d" id="axe3D" viewBox="0 0 120 80" fill="none">
+              <!-- Walnut Handle -->
+              <rect x="28" y="36" width="86" height="10" rx="5" transform="rotate(14 28 36)" fill="#6E4A2E" stroke="#2A190D" stroke-width="2"/>
+              <!-- Golden Axe Blade -->
+              <path d="M12 12 C28 14, 42 22, 46 36 C42 52, 26 60, 8 62 C16 46, 16 28, 12 12 Z" fill="url(#goldBlade)" stroke="#F4D499" stroke-width="2"/>
+              <defs>
+                <linearGradient id="goldBlade" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFFDF0"/>
+                  <stop offset="45%" stop-color="#F4D499"/>
+                  <stop offset="100%" stop-color="#9A7B48"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div class="chop-progress-row">
+            <span class="chop-hit-pill" id="chopPill1">🪓 Chop 1</span>
+            <span class="chop-hit-pill" id="chopPill2">🪓 Chop 2</span>
+            <span class="chop-hit-pill" id="chopPill3">🪓 Chop 3</span>
+          </div>
+
+          <div class="chop-status-caption" id="chopStatusCaption">
+            An ancient forest tree stands in the way! Tap the tree (or click below) 3 times to chop it down, Natoulaa! 🪓✨
+          </div>
+
+          <button class="chop-action-btn" id="natalieChopBtn" onclick="handleNatalieTreeChop()">
+            🪓 Tap to Chop the Tree, Natoulaa! (0 / 3)
+          </button>
+        </div>
+
+        <!-- Phase 3: Revealed Side Hug (Leaning Head In) Photo + "I love you Natoulyy" -->
+        <div class="finale-reveal-showcase" id="finaleRevealShowcase">
+          <div class="finale-suit-polaroid" onclick="openSuitPhotoInModal()" title="Click to view full size">
+            <img src="photos/WhatsApp Image 2026-11-25 at 12.55.13 AM (1).jpeg" alt="Side Hug Together" />
+            <div class="finale-suit-cap">Us ✨🤎</div>
+          </div>
+
+          <div class="finale-love-message">
+            <div class="hero-nn-crest" onclick="triggerNotNiceEasterEgg(event)" title="Click NN! 👀🍟" style="margin:0 0 12px;"><span>NN</span></div>
+            <span class="hero-eyebrow">Happy Birthday 🌿🤎</span>
+            <h3>I love you Natoulyy</h3>
+            <button class="cozy-btn green-accent" onclick="trigger3DTreeChopFinale()">
+              🪓 Replay 3D Tree Chop (Let Natalie Chop Again!)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. MOVING MEMORIES — INTERACTIVE DICE ROLLER & OUR 4 VIDEOS -->
+    <div class="workspace-card">
+      <div class="zone-header">
+        <div class="zone-title">
+          <h2>4. Moving Memories — Our 4 Videos 🎥</h2>
+          <span class="zone-badge">Toss the dice to pick which video we play first!</span>
+        </div>
+      </div>
+
+      <!-- Interactive Dice Roller for Natoulll -->
+      <div class="dice-game-box">
+        <div class="dice-info">
+          <h3>🎲 Natoulll's Video Dice Toss</h3>
+          <p id="diceStatusText">Toss the dice, Natoulaa, to see which of our 4 videos we should watch first!</p>
+        </div>
+        <div class="dice-stage">
+          <div class="dice-cube" id="diceCube" onclick="tossVideoDice()" title="Click to toss the dice!">🎲</div>
+          <button class="toss-dice-btn" onclick="tossVideoDice()">
+            🎲 Toss the Dice, Natoo!
+          </button>
+        </div>
+      </div>
+
+      <div class="videos-grid">
+        <div class="video-polaroid-card" id="videoCard1">
+          <span class="video-tag-badge">VIDEO #1 🌿</span>
+          <div class="video-box">
+            <video id="vidPlayer1" controls preload="metadata" playsinline>
+              <source src="photos/natalie_video_1.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-caption">Moments in motion with Natoulaa 🤎</div>
+        </div>
+
+        <div class="video-polaroid-card" id="videoCard2">
+          <span class="video-tag-badge">VIDEO #2 ☕</span>
+          <div class="video-box">
+            <video id="vidPlayer2" controls preload="metadata" playsinline>
+              <source src="photos/natalie_video_2.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-caption">Laughs with Natoo I could replay forever ✨</div>
+        </div>
+
+        <div class="video-polaroid-card" id="videoCard3">
+          <span class="video-tag-badge">VIDEO #3 🍂</span>
+          <div class="video-box">
+            <video id="vidPlayer3" controls preload="metadata" playsinline>
+              <source src="photos/natalie_video_3.mov" type="video/mp4" />
+              <source src="photos/natalie_video_3.mov" type="video/quicktime" />
+            </video>
+          </div>
+          <div class="video-caption">Unfiltered memories with Natoulll 🌿</div>
+        </div>
+
+        <div class="video-polaroid-card" id="videoCard4">
+          <span class="video-tag-badge">VIDEO #4 🎂</span>
+          <div class="video-box">
+            <video id="vidPlayer4" controls preload="metadata" playsinline>
+              <source src="photos/natalie_video_4.MOV" type="video/mp4" />
+              <source src="photos/natalie_video_4.MOV" type="video/quicktime" />
+            </video>
+          </div>
+          <div class="video-caption">My favorite person on camera 🤎</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =====================================================================
+       TAB 2: INTERACTIVE MATCH REPORT & CENTERED 99 FIFA DEFENDER CARD
+       ===================================================================== -->
+  <section class="tab-panel" id="panelFootball">
+    <!-- 1. LIVE INTERACTIVE SCOREBOARD (Remains alone at 99-99 when Cold Draw Mode is triggered) -->
+    <div class="scoreboard-card" id="matchScoreboardCard">
+      <div class="scoreboard-league" id="scoreboardLeagueTitle">🏆 Champions League Final • Interactive Scouting &amp; Match Arena</div>
+      <div class="scoreboard-teams">
+        <div class="team-box">
+          <h3>Gaby</h3>
+          <span>Formation: 1-0-9 (Relentless Pressing)</span>
+        </div>
+        <div class="score-pill" id="liveScorePill">1 - 99</div>
+        <div class="team-box">
+          <h3>Natoulll</h3>
+          <span>Formation: 10-0-0 (Unbreakable Wall)</span>
+        </div>
+      </div>
+      <span class="match-clock" id="liveMatchClock">⏱ 90+1' • Live Match Arena</span>
+
+      <div class="live-match-tickers">
+        <span class="match-stat-chip">⚽ Shots Taken: <strong id="statShotsCount">14</strong></span>
+        <span class="match-stat-chip">🧱 Natoulaa Blocks: <strong id="statBlocksCount">99</strong></span>
+        <span class="match-stat-chip">😊 Smiles Forced: <strong id="statSmilesCount">1</strong></span>
+        <span class="barca-badge-pill" onclick="toggleBarcaEffect(event)" title="Click to toggle FC Barcelona Camp Nou Effect! 🔵🔴">
+          🔵🔴 Visca el Barça Effect
+        </span>
+      </div>
+    </div>
+
+    <!-- 2. CENTERPIECE: THE 99-RATED DEFENDER FIFA CARD IN THE MIDDLE (WITH BARCA BLAUGRANA EFFECT) -->
+    <div class="fifa-center-stage barca-mode" id="fifaCenterStage">
+      <div class="fifa-stage-spotlight"></div>
+      <span class="barca-badge-pill" style="position:relative;z-index:2;margin-bottom:8px;" onclick="triggerBarcaFlare(event)">
+        🔵🔴 FC Barcelona • 99 TOTY Blaugrana Edition ✨
+      </span>
+
+      <div class="defender-card-wrap">
+        <aside class="defender-card" id="centerFifaCard">
+          <div class="card-top-rating">
+            <div class="ovr-badge">
+              <strong>99</strong>
+              <span>CB / WALL</span>
+            </div>
+            <span style="font-size:1.7rem;cursor:pointer;" onclick="triggerBarcaFlare(event)" title="Click for Barça Walkout Flair! 🔵🔴">🔵🔴⚽</span>
+          </div>
+
+          <div class="barca-stripes-bar"></div>
+
+          <div class="defender-photo" onclick="triggerBarcaFlare(event)" title="Click for 99 Barça Walkout Flair!">
+            <img src="photos/1.jpeg" alt="Natalie - World Class Defender" />
+          </div>
+
+          <div class="defender-name">Natoulll</div>
+          <div class="defender-role">Minister of Defense • Barça Clean Sheet Specialist</div>
+
+          <div class="stat-list">
+            <div class="stat-row" onclick="inspectCardStat('flirt', this)" title="Click to scout this stat!">
+              <div class="stat-label-line"><span>🛡️ Blocking My Flirting</span><span>99</span></div>
+              <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:99%"></div></div>
+            </div>
+            <div class="stat-row" onclick="inspectCardStat('subject', this)" title="Click to scout this stat!">
+              <div class="stat-label-line"><span>💨 Changing the Subject</span><span>98</span></div>
+              <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:98%"></div></div>
+            </div>
+            <div class="stat-row" onclick="inspectCardStat('haha', this)" title="Click to scout this stat!">
+              <div class="stat-label-line"><span>🧱 Tactical "Haha" Clearances</span><span>97</span></div>
+              <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:97%"></div></div>
+            </div>
+            <div class="stat-row" onclick="inspectCardStat('hard', this)" title="Click to scout this stat!">
+              <div class="stat-label-line"><span>🔒 Playing Hard to Get</span><span>99</span></div>
+              <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:99%"></div></div>
+            </div>
+            <div class="stat-row" onclick="inspectCardStat('fall', this)" title="Click to scout this stat!">
+              <div class="stat-label-line"><span>🤎 Making Me Fall Anyway</span><span>100</span></div>
+              <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:100%;background:linear-gradient(90deg,#A50044,#004D98);"></div></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Interactive PlayStyle+ Badges & Barça Walkout Button around the Centered Card -->
+      <div class="playstyles-row">
+        <button class="playstyle-badge" onclick="inspectPlayStyle('anticipate', this)">🛡️ Anticipate+ (Reads Compliments Early)</button>
+        <button class="playstyle-badge" onclick="inspectPlayStyle('intercept', this)">🧱 Slide Tackle+ (Zero Smooth Talk Allowed)</button>
+        <button class="playstyle-badge" onclick="inspectPlayStyle('smile', this)">🔵🔴 Unfair Barça Smile+ (Stuns Striker)</button>
+        <button class="playstyle-badge" onclick="inspectPlayStyle('molto', this)">🐱 Molto Assist+ (Cat Co-Defender)</button>
+        <button class="playstyle-badge" onclick="inspectPlayStyle('tvowala', this)">📺🧋 "The TV" Laptop &amp; Owala Shield+</button>
+        <button class="playstyle-badge" onclick="triggerBarcaFlare(event)">🎆 Trigger Barça Camp Nou Spotlight</button>
+      </div>
+
+      <div class="card-scout-popup" id="cardScoutPopup">
+        👆 <strong>Interactive Barça Scout Report:</strong> Click any of the 5 stat bars on Natoulll's 99 card (or a PlayStyle+ badge above) to see her live defensive breakdown!
+      </div>
+    </div>
+
+    <!-- 3. INTERACTIVE 1V1 PITCH & PENALTY SHOOTOUT (GABY'S PHOTO SHOOTS -> MESSI APPEARS ON GOAL!) -->
+    <div class="penalty-box">
+      <h3>⚽ Live 1v1 Shootout: Gaby vs. 99-Rated Natoulaa</h3>
+      <p style="color:var(--beige-sand);font-size:0.95rem;">
+        Click <strong>Gaby's Striker Avatar</strong>, any <strong>🎯 target corner inside the goal</strong>, or a shot button below to make Gaby shoot the ball!
+      </p>
+
+      <!-- Visual Interactive Football Pitch & Goalmouth -->
+      <div class="interactive-pitch" id="interactivePitch">
+        <div class="pitch-box-line"></div>
+
+        <div class="goal-frame" id="goalFrame">
+          <button class="goal-target-btn tl" onclick="shootAtGoal('tl', 'compliment')" title="Shoot Top-Left Corner!">🎯</button>
+          <button class="goal-target-btn tr" onclick="shootAtGoal('tr', 'subtle')" title="Shoot Top-Right Corner!">🎯</button>
+          <button class="goal-target-btn mid" onclick="shootAtGoal('mid', 'coffee')" title="Panenka Chip Center (Score & Summon Messi)!">☕</button>
+          <button class="goal-target-btn bl" onclick="shootAtGoal('bl', 'notnice')" title="Shoot Bottom-Left Corner!">🎯</button>
+          <button class="goal-target-btn br" onclick="shootAtGoal('br', 'birthday')" title="Shoot Bottom-Right (90+1' Birthday Goal & Summon Messi)!">🎂</button>
+        </div>
+
+        <!-- Animated 99 Defender Natoulaa on the Goal Line -->
+        <div class="pitch-defender-avatar" id="pitchDefender">
+          <div class="def-circle">
+            <img src="photos/1.jpeg" alt="99 Defender Natoulaa" />
+          </div>
+          <span class="def-tag" id="pitchDefenderTag">🛡️ 99 WALL</span>
+        </div>
+
+        <!-- Gaby's Photo Shooting the Balls at the Penalty Spot! -->
+        <div class="pitch-striker-avatar" id="pitchStriker" onclick="shootAtGoal('br', 'birthday')" title="Click Gaby to shoot the ball!">
+          <div class="striker-circle">
+            <img src="photos/gaby_striker.jpg" alt="Gaby Striker" />
+          </div>
+          <span class="striker-tag">⚡ GABY #10</span>
+        </div>
+
+        <!-- Animated 3D Football on the Penalty Spot -->
+        <div class="pitch-ball" id="pitchBall" onclick="shootAtGoal('tl', 'compliment')" title="Click the ball or a target corner to shoot!">⚽</div>
+
+        <!-- LIONEL MESSI GOAL CELEBRATION POPUP (Appears whenever Gaby scores a goal!) -->
+        <div class="messi-goal-popup" id="messiGoalPopup">
+          <div class="messi-photo-frame">
+            <img src="photos/messi_goal.jpg" alt="Lionel Messi Goal Celebration" />
+          </div>
+          <div class="messi-goal-text">
+            <span class="messi-tag">🔵🔴🐐 LEO MESSI #10 • CAMP NOU VERDICT</span>
+            <h4>ANKARA MESSI! GOOOOOAL! ⚽✨</h4>
+            <p id="messiGoalSubtext">Even a 99-rated Barça defender couldn't stop that top-corner worldie!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="shot-buttons">
+        <button class="shot-btn" onclick="shootAtGoal('tl', 'compliment')">🎯 Top-Corner Compliment</button>
+        <button class="shot-btn" onclick="shootAtGoal('tr', 'subtle')">👟 Tiki-Taka Subtle Hint</button>
+        <button class="shot-btn" onclick="shootAtGoal('bl', 'notnice')">🍟 "NOT NICE" Fake-Out</button>
+        <button class="shot-btn" onclick="shootAtGoal('mid', 'coffee')">☕ Basbousa &amp; Coffee Chip (Goal + Messi 🐐)</button>
+        <button class="shot-btn golden-shot" onclick="shootAtGoal('br', 'birthday')">🎂 90+1' Birthday Worldie (Goal + Messi 🐐)</button>
+      </div>
+
+      <div class="shot-result" id="shotResult">
+        ⚽ Gaby is stepping up to the penalty spot... click a 🎯 corner in the goal or pick your shot above!
+      </div>
+    </div>
+
+    <!-- 4. INTERACTIVE REFEREE / VAR BOOTH & POST-MATCH PRESS CONFERENCE -->
+    <div class="match-extras-grid">
+      <!-- 4A: Referee Pocket & VAR Monitor -->
+      <div class="interactive-extra-card">
+        <div>
+          <h3>📺 Referee Pocket &amp; VAR Booth</h3>
+          <p class="extra-sub">You're the referee today — pull a card from your pocket or check the VAR monitor on Defender Natoulll:</p>
+          <div class="ref-cards-row">
+            <button class="ref-action-btn" onclick="triggerRefereeAction('yellow')">🟨 Yellow Card (Time-Wasting)</button>
+            <button class="ref-action-btn" onclick="triggerRefereeAction('red')">🟥 Red Card (Illegal Pretty)</button>
+            <button class="ref-action-btn" onclick="triggerRefereeAction('var')">📺 Check VAR (68' Smile)</button>
+            <button class="ref-action-btn" onclick="triggerRefereeAction('trophy')">🏆 Award MOTM Trophy</button>
+          </div>
+        </div>
+        <div class="ref-verdict-box" id="refVerdictBox">
+          📢 Referee is waiting by the touchline... choose a card or VAR review above!
+        </div>
+      </div>
+
+      <!-- 4B: Interactive Post-Match Press Conference -->
+      <div class="interactive-extra-card">
+        <div>
+          <h3>🎙️ Post-Match Press Conference</h3>
+          <p class="extra-sub">Tap a reporter's question to hear 99-Rated Defender Natoulll's official post-match interview:</p>
+          <div class="press-q-list">
+            <button class="press-q-btn" onclick="askPressQuestion(1, this)">🎤 "Natoulll, how do you keep a 99 defensive rating against Gaby's compliments?"</button>
+            <button class="press-q-btn" onclick="askPressQuestion(2, this)">🎤 "Did the VAR cameras catch you smiling in the 68th minute?"</button>
+            <button class="press-q-btn" onclick="askPressQuestion(3, this)">🎤 "What is your weakness on the pitch — coffee or McDonald's?"</button>
+            <button class="press-q-btn" onclick="askPressQuestion(4, this)">🎤 "What's your off-pitch secret — Molto cuddles 🐱, your Owala 🧋, or editing on 'The TV' laptop 📺💻?"</button>
+          </div>
+        </div>
+        <div class="press-answer-box" id="pressAnswerBox">
+          🎙️ Tap any question above to hand the microphone to Defender Natoulll!
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. COLD & ICY ENDINGS: "END IN A DRAW WITH HANDSHAKES" & "THE WINNER TAKES IT ALL" -->
+    <div class="icy-draw-section">
+      <div class="icy-buttons-row">
+        <button class="icy-handshake-btn" id="icyHandshakeBtn" onclick="triggerColdDrawEnding()">
+          ❄️ 🤝 End in a Draw with Handshakes
+        </button>
+        <button class="winner-takes-all-btn" id="winnerTakesAllBtn" onclick="triggerWinnerTakesItAll()">
+          ❄️ 🏆 The Winner Takes It All
+        </button>
+      </div>
+      <div class="winner-not-me-reveal" id="winnerNotMeReveal">
+        unfortunately not me
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D FLIPPABLE POLAROID LIGHTBOX -->
+  <div class="polaroid-modal" id="polaroidModal" onclick="closePolaroidModal()">
+    <div class="flip-scene" onclick="event.stopPropagation()">
+      <button class="close-modal-btn" onclick="closePolaroidModal()">✕</button>
+      <div class="flip-card" id="flipCard">
+        <div class="flip-face front">
+          <img id="modalImg" src="" alt="Memory" />
+          <div class="hung-caption" id="modalCaption" style="font-size:1.55rem;"></div>
+          <div class="modal-controls">
+            <button class="nav-arrow-btn" onclick="stepModalPhoto(-1)">‹</button>
+            <button class="flip-btn" onclick="toggleFlipCard()">↻ Flip to Read Back 🤎</button>
+            <button class="nav-arrow-btn" onclick="stepModalPhoto(1)">›</button>
+          </div>
+        </div>
+        <div class="flip-face back">
+          <div>
+            <span class="back-stamp">Written on the back 🌿🤎</span>
+            <p class="back-handwriting" id="modalBackNote"></p>
+          </div>
+          <div class="modal-controls">
+            <button class="nav-arrow-btn" onclick="stepModalPhoto(-1)">‹</button>
+            <button class="flip-btn" onclick="toggleFlipCard()">↻ Flip Back to Photo</button>
+            <button class="nav-arrow-btn" onclick="stepModalPhoto(1)">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       OUTFIT & DAY PACKS + STANDALONE COFFEE INVITATION SCREENSHOT IN THE GRID
+       (Uses nicknames Natoulll, Natoulaa, Natoo — saves Natoulyy ONLY for reel end!)
+       ========================================================================= */
+    const outfitPacks = [
+      {
+        id: 'pack_invite',
+        num: 'Special Memory',
+        title: '"Natoula, Come Have Coffee With Me"',
+        outfit: 'Coffee & Basbousa Bi Eshta in Korba ☕',
+        isStandalone: true,
+        photos: [
+          {
+            src: 'photos/Screenshot 2026-11-19 011614.png',
+            cap: 'Coffee & basbousa bi eshta invitation ☕🤎',
+            note: '"Natoula, come have coffee with me — قهوة وبسبوسة بالقشطة" in Korba. One of my favorite memories to keep forever.',
+            wide: true
+          }
+        ]
+      },
+      {
+        id: 'pack1',
+        num: 'Pack 01',
+        title: 'Vasko Study Date & Golden Hour',
+        outfit: 'Yellow Floral Top & Light Blue Tee',
+        photos: [
+          { src: 'photos/IMG_0297.jpg', cap: 'Vasko coffee laughs with Natoulaa ☕', note: 'Two Vasko coffees on the table and the brightest smile in the room.' },
+          { src: 'photos/IMG_0298.jpg', cap: 'Caramel foam & cute faces', note: 'Even making silly faces over coffee, Natoo, you look adorable.' },
+          { src: 'photos/IMG_0300.jpg', cap: 'Study mode 📝', note: 'Pretending to focus on notes while I was mostly just happy being next to you.' },
+          { src: 'photos/IMG_0304.jpg', cap: 'Brightest smile across the table', note: 'That exact crinkle in your eyes when you smile is my favorite view, Natoulll.' },
+          { src: 'photos/IMG_0295.jpg', cap: 'Across the Vasko table', note: 'Hours with you always feel like five minutes.' },
+          { src: 'photos/IMG_0305.jpg', cap: 'Golden hour right after ☀️', note: 'Sunlight, car hood selfies, and not wanting the day to end.' },
+          { src: 'photos/IMG_0307.jpg', cap: 'Sunny car hood selfie', note: 'Every outing with you turns into a memory I want to keep.' },
+          { src: 'photos/IMG_0308.jpg', cap: 'Side by side in the sun', note: 'My favorite place to be is right next to you, Natoulaa.' },
+          { src: 'photos/IMG_0309.jpg', cap: 'Golden hour smiles', note: 'We could be anywhere and you would still make it the best part of my week.' }
+        ]
+      },
+      {
+        id: 'pack2',
+        num: 'Pack 02',
+        title: '"Always Proud of You" Surprise Walk',
+        outfit: 'Teal Top, Floral Scarf & White Tee',
+        photos: [
+          { src: 'photos/IMG_0651.jpg', cap: '"Always proud of you Gaby!" 🤎', note: 'Reading those words you wrote on that bag meant the whole world to me, Natoulll.' },
+          { src: 'photos/IMG_0655.jpg', cap: 'The sweetest surprise', note: 'The moment I knew your heart was one of a kind.' },
+          { src: 'photos/IMG_0653.jpg', cap: 'Pure happiness outside Vasko', note: 'Look at that laugh — nobody makes my day brighter than you, Natoo.' },
+          { src: 'photos/IMG_0664.jpg', cap: 'Sweetest moments', note: 'Even the smallest moments with you feel important.' },
+          { src: 'photos/IMG_0657.jpg', cap: 'Walking & laughing together', note: 'Never a quiet or boring walk when we are together.' },
+          { src: 'photos/IMG_0659.jpg', cap: '0.5x selfie pros 😂', note: 'Proof that we never take ourselves too seriously.' },
+          { src: 'photos/IMG_0660.jpg', cap: 'Goofy street energy', note: 'Matching each other\'s chaotic energy since day one.' },
+          { src: 'photos/IMG_0661.jpg', cap: 'Car window reflection', note: 'Even a car window turns into a photo booth with you, Natoulaa.' }
+        ]
+      },
+      {
+        id: 'pack3',
+        num: 'Pack 03',
+        title: 'Shake Your Senses Mirror Day',
+        outfit: 'Navy Top, Patterned Scarf & Blue Tee',
+        photos: [
+          { src: 'photos/IMG_9955.jpg', cap: 'Shake your senses mirror ✨', note: 'Look how good we look together, Natoo.' },
+          { src: 'photos/IMG_9953.jpg', cap: 'Arch mirror check 🪞', note: 'Posing in the arch mirror at Shake Your Senses.' },
+          { src: 'photos/IMG_9956.jpg', cap: 'Matching silly faces 🤪', note: 'Same wavelength, same goofy face.' },
+          { src: 'photos/IMG_9959.jpg', cap: 'All smiles together', note: 'You make smiling the easiest thing in the world, Natoulll.' },
+          { src: 'photos/IMG_9961.jpg', cap: 'My favorite company', note: 'I could take a hundred selfies with you and still want one more.' },
+          { src: 'photos/IMG_9962.jpg', cap: 'Best times with you', note: 'Every single outing with you is a 10/10.' }
+        ]
+      },
+      {
+        id: 'pack4',
+        num: 'Pack 04',
+        title: 'Iced Coffee & Mirror Selfies Date',
+        outfit: 'White Button-Down & Grey AE Tee',
+        photos: [
+          { src: 'photos/IMG_8829.JPG', cap: 'Iced coffee & that smile ☕', note: 'Sitting across from you while you smiled like this — I knew right away you were someone special, Natoulaa.' },
+          { src: 'photos/04e010a1-7582-4e73-8a86-7a177cc9021b.jpg', cap: 'Our favorite mirror selfie 🤎', note: 'One of my all-time favorite photos of the two of us together.' },
+          { src: 'photos/IMG_9098.jpg', cap: 'Tiny woven mirror snapshot 🪞', note: 'We really never pass a single mirror without taking a picture.' }
+        ]
+      },
+      {
+        id: 'pack5',
+        num: 'Pack 05',
+        title: 'Sticker Twins Night Out',
+        outfit: 'Black V-Neck Top & White Polo Shirt',
+        photos: [
+          { src: 'photos/48741d91-05cf-4360-b6e6-84fb0b075f38.jpg', cap: 'Sticker flex & that wink 😉', note: 'Repping our arm stickers like badges of honor, Natoo.' },
+          { src: 'photos/3ac460b5-50a9-45d5-9802-140921fdc6aa.jpg', cap: 'Night out together ✨', note: 'Dressed up and glowing.' },
+          { src: 'photos/f8480efa-d682-4061-87f8-a3a6c8ba2d31.jpg', cap: 'Always beaming next to you', note: 'Look how happy we both are here.' }
+        ]
+      },
+      {
+        id: 'pack6',
+        num: 'Pack 06',
+        title: 'Dressed to Impress Formal Night',
+        outfit: 'Black Dress & Black Suit + Tie',
+        photos: [
+          { src: 'photos/IMG_9366.jpg', cap: 'All dressed up together ✨', note: 'Happy Birthday, Natoulaa — here is to many more memories together.' },
+          { src: 'photos/IMG_9354.jpg', cap: 'Suit & black dress selfie 🖤', note: 'Looking unforgettable together.' }
+        ]
+      },
+      {
+        id: 'pack7',
+        num: 'Pack 07',
+        title: 'Sunset Pose & Outdoor Hangs',
+        outfit: 'Cream Tee, Brown Bag & Dark Navy Tee',
+        photos: [
+          { src: 'photos/c6a5558f-8d1f-4d50-a26f-d135a78b84c7.jpg', cap: 'Crossed-arms sunset pose 🌅', note: 'Crossed arms at sunset looking like we run the whole street, Natoulll.' },
+          { src: 'photos/IMG_0161.jpg', cap: 'Outdoor laughs together', note: 'Every laugh with you feels effortless.' }
+        ]
+      },
+      {
+        id: 'pack8',
+        num: 'Pack 08',
+        title: 'Barca Jersey & Matchday Smiles',
+        outfit: 'FC Barcelona Jersey & Barca Treat',
+        photos: [
+          { src: 'photos/8752b778-25c5-4100-8c28-471379686586.jpg', cap: 'Matchday selfie ⚽', note: 'Me in the Barca jersey and my favorite person right in front.' },
+          { src: 'photos/WhatsApp Image 2026-11-21 at 4.21.34 AM.jpeg', cap: 'Cutest Barca smile ever ✨', note: 'Happy Birthday to Natoo — the girl with the most undefeated smile.' }
+        ]
+      },
+      {
+        id: 'pack9',
+        num: 'Pack 09',
+        title: 'Cafe & Street Walk Snapshots',
+        outfit: 'Socks Cafe, McDonald\'s & Night Walk',
+        photos: [
+          { src: 'photos/3606b747-fb61-4120-80cd-20cf38660824.jpg', cap: 'Late evening walk 🌙', note: 'Wishing the walk home was ten times longer just to keep talking.' },
+          { src: 'photos/IMG_9865.JPG', cap: 'Afternoon walk together', note: 'Casual afternoons with you beat everything else, Natoulaa.' },
+          { src: 'photos/IMG_0249.jpg', cap: 'Socks Cafe selfie ☕', note: 'Another coffee date, another memory I never want to forget.' }
+        ]
+      },
+      {
+        id: 'pack10',
+        num: 'Pack 10',
+        title: 'Staff Only Selfie',
+        outfit: 'Pink Textured Tee & Floral Blouse',
+        photos: [
+          { src: 'photos/WhatsApp Image 2026-11-21 at 4.25.49 AM.jpeg', cap: 'Staff only selfie 😂', note: 'Caught mid-silly-angle and somehow it\'s one of my favorites, Natoulll.' }
+        ]
+      },
+      {
+        id: 'pack11',
+        num: 'Pack 11',
+        title: 'White Roses & Elevator Mirror',
+        outfit: 'Black Dress, Scarf & a Basket of White Roses',
+        photos: [
+          { src: 'photos/WhatsApp Image 2026-11-21 at 4.27.08 AM (1).jpeg', cap: 'Roses & elevator mirror selfie 🌹', note: 'That smile with the roses — nothing in the world is prettier, Natoulaa.' },
+          { src: 'photos/WhatsApp Image 2026-11-21 at 4.27.08 AM.jpeg', cap: 'Peeking behind the white roses 🤍', note: 'Hiding behind flowers and still the most beautiful thing in the frame, Natoo.' }
+        ]
+      },
+      {
+        id: 'pack12',
+        num: 'Pack 12',
+        title: 'Olive Green & Warm Evening Glow',
+        outfit: 'Olive Green Top & Light Blue Tee',
+        photos: [
+          { src: 'photos/WhatsApp Image 2026-11-25 at 12.55.13 AM (1).jpeg', cap: 'Leaning in right next to you 🌿🤎', note: 'My favorite place in the world is right beside you, Natoulll.' },
+          { src: 'photos/WhatsApp Image 2026-11-25 at 12.55.13 AM.jpeg', cap: 'Night breeze & our brightest smiles ✨', note: 'Every single night out with you feels like magic, Natoulaa.' }
+        ]
+      }
+    ];
+
+    const photos = [];
+    outfitPacks.forEach(pack => {
+      pack.photoIndices = [];
+      pack.photos.forEach(ph => {
+        const globalIdx = photos.length;
+        pack.photoIndices.push(globalIdx);
+        photos.push({
+          ...ph,
+          packId: pack.id,
+          packNum: pack.num,
+          packTitle: pack.title,
+          idx: globalIdx
+        });
+      });
+    });
+
+    // Starts empty or with the Coffee Invitation pre-hung so you can build your custom order!
+    let hungOrder = [];
+    let activePackId = null;
+    let currentTableLayout = 'packs';
+    let lastClippedIdx = -1;
+    let topZ = 10;
+    let reelFinishedOnce = false;
+
+    function isHung(idx) {
+      return hungOrder.includes(idx);
+    }
+
+    /* ------------ TAB SWITCHER ------------ */
+    function switchMainTab(tab) {
+      document.getElementById('panelStory').classList.toggle('active', tab === 'story');
+      document.getElementById('panelFootball').classList.toggle('active', tab === 'football');
+
+      document.getElementById('tabBtnStory').classList.toggle('active', tab === 'story');
+      document.getElementById('tabBtnFootball').classList.toggle('active', tab === 'football');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ------------ TABLE LAYOUT SWITCHER ------------ */
+    function setTableLayout(mode) {
+      currentTableLayout = mode;
+      document.getElementById('btnViewPacks').classList.toggle('active', mode === 'packs');
+      document.getElementById('btnViewScatter').classList.toggle('active', mode === 'scatter');
+      document.getElementById('btnViewHeart').classList.toggle('active', mode === 'heart');
+
+      const packsWrapper = document.getElementById('packsGridWrapper');
+      const scatterBoard = document.getElementById('scatterTableBoard');
+
+      if (mode === 'packs') {
+        packsWrapper.classList.add('active');
+        scatterBoard.classList.remove('active');
+        renderPacksGrid();
+      } else {
+        packsWrapper.classList.remove('active');
+        scatterBoard.classList.add('active');
+        renderScatterOrHeartTable(mode);
+      }
+    }
+
+    function renderAll() {
+      renderClothesline();
+      if (currentTableLayout === 'packs') {
+        renderPacksGrid();
+        if (activePackId) openPackDrawer(activePackId, false);
+      } else {
+        renderScatterOrHeartTable(currentTableLayout);
+      }
+      renderAutoFilmRecap();
+    }
+
+    /* ------------ 1. RENDER SWINGING CLOTHESLINE ------------ */
+    function renderClothesline() {
+      const twine = document.getElementById('twineContainer');
+      document.getElementById('hungCount').textContent = hungOrder.length;
+      document.getElementById('tableCount').textContent = photos.length - hungOrder.length;
+
+      if (hungOrder.length === 0) {
+        twine.innerHTML = `<div class="clothesline-empty-hint">Click any Outfit Pack (or the Coffee Invitation card) below to start hanging our memories onto the clothesline! 🌿</div>`;
+        return;
+      }
+
+      twine.innerHTML = hungOrder.map((photoIdx, orderPos) => {
+        const p = photos[photoIdx];
+        const a1 = (orderPos % 2 === 0) ? -2.4 : 2.1;
+        const a2 = -a1;
+        const delay = (orderPos * 0.22).toFixed(2);
+        const animClass = (photoIdx === lastClippedIdx) ? 'just-clipped' : '';
+        const wideClass = p.wide ? 'wide-card' : '';
+        return `
+          <div class="hung-polaroid ${animClass} ${wideClass}" style="--a1:${a1}deg;--a2:${a2}deg;--sway-delay:${delay}s" onclick="openPolaroidModal(${photoIdx})">
+            <div class="clothespin"></div>
+            <span class="hung-order-pill">#${orderPos + 1}</span>
+            <img src="${p.src}" alt="${p.cap}" loading="lazy" />
+            <div class="hung-caption">${p.cap}</div>
+            <button class="unclip-btn" onclick="unclipToTable(event, ${photoIdx})">↩ Unclip</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ------------ 2A. RENDER NEAT GRID OF OUTFIT PACKS + COFFEE INVITATION MEMORY ------------ */
+    function renderPacksGrid() {
+      const grid = document.getElementById('packsGrid');
+      grid.innerHTML = outfitPacks.map(pack => {
+        const total = pack.photoIndices.length;
+        const hungInPack = pack.photoIndices.filter(idx => isHung(idx)).length;
+        const remaining = total - hungInPack;
+        const coverPhoto = photos[pack.photoIndices[0]];
+        const wideClass = coverPhoto.wide ? 'wide-cover' : '';
+
+        return `
+          <div class="card-pack" onclick="openPackDrawer('${pack.id}', true)">
+            <div class="pack-stack-box">
+              ${total > 1 ? `<div class="pack-layer-back2"></div><div class="pack-layer-back1"></div>` : ''}
+              <div class="pack-top-card ${wideClass}">
+                <span class="pack-number-ribbon">${pack.num}</span>
+                <span class="pack-count-pill">${remaining === 0 ? '✓ Hung' : (total === 1 ? '1 memory' : `${remaining} / ${total} cards`)}</span>
+                <img src="${coverPhoto.src}" alt="${pack.title}" loading="lazy" />
+                <div class="pack-title">${pack.title}</div>
+                <div class="pack-outfit-sub">${pack.outfit}</div>
+                <span class="pack-open-hint">${total === 1 ? '📌 Click to View & Hang Memory' : `🗂️ Open Pack (${total} photos)`}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openPackDrawer(packId, shouldScroll = true) {
+      activePackId = packId;
+      const pack = outfitPacks.find(p => p.id === packId);
+      if (!pack) return;
+
+      const drawer = document.getElementById('openedPackDrawer');
+      document.getElementById('openedPackTitle').textContent = `${pack.num}: ${pack.title} (${pack.outfit})`;
+      const hangAllBtn = document.getElementById('hangEntirePackBtn');
+      hangAllBtn.textContent = pack.photoIndices.length === 1 ? '📌 Hang Memory on Clothesline' : '📌 Hang Entire Pack on Clothesline';
+      hangAllBtn.onclick = () => hangEntirePack(packId);
+
+      const cardsContainer = document.getElementById('openedPackCards');
+      cardsContainer.innerHTML = pack.photoIndices.map(photoIdx => {
+        const p = photos[photoIdx];
+        const hung = isHung(photoIdx);
+        const wideClass = p.wide ? 'wide-card' : '';
+        return `
+          <div class="pack-member-card ${wideClass} ${hung ? 'already-hung' : ''}" draggable="${!hung}" data-photo-idx="${photoIdx}">
+            <img src="${p.src}" alt="${p.cap}" onclick="openPolaroidModal(${photoIdx})" />
+            <span class="pack-member-cap">${p.cap}</span>
+            ${hung
+              ? `<button class="unclip-btn" onclick="unclipToTable(event, ${photoIdx})">✓ Hung on Line (Unclip)</button>`
+              : `<button class="clip-up-btn" onclick="clipToClothesline(event, ${photoIdx})">📌 Hang on Clothesline</button>`
+            }
+          </div>
+        `;
+      }).join('');
+
+      cardsContainer.querySelectorAll('.pack-member-card').forEach(cardEl => {
+        const pIdx = parseInt(cardEl.dataset.photoIdx, 10);
+        cardEl.addEventListener('dragstart', e => {
+          e.dataTransfer.setData('text/plain', String(pIdx));
+          document.getElementById('clotheslineDropZone').classList.add('drag-over');
+        });
+        cardEl.addEventListener('dragend', () => {
+          document.getElementById('clotheslineDropZone').classList.remove('drag-over');
+        });
+      });
+
+      drawer.classList.add('open');
+      if (shouldScroll) {
+        drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function closePackDrawer() {
+      activePackId = null;
+      document.getElementById('openedPackDrawer').classList.remove('open');
+    }
+
+    function hangEntirePack(packId) {
+      const pack = outfitPacks.find(p => p.id === packId);
+      if (!pack) return;
+      pack.photoIndices.forEach(idx => {
+        if (!isHung(idx)) {
+          hungOrder.push(idx);
+          lastClippedIdx = idx;
+        }
+      });
+      renderAll();
+    }
+
+    const dropZoneEl = document.getElementById('clotheslineDropZone');
+    dropZoneEl.addEventListener('dragover', e => {
+      e.preventDefault();
+      dropZoneEl.classList.add('drag-over');
+    });
+    dropZoneEl.addEventListener('dragleave', () => {
+      dropZoneEl.classList.remove('drag-over');
+    });
+    dropZoneEl.addEventListener('drop', e => {
+      e.preventDefault();
+      dropZoneEl.classList.remove('drag-over');
+      const idx = parseInt(e.dataTransfer.getData('text/plain'), 10);
+      if (!isNaN(idx)) clipToClothesline(null, idx);
+    });
+
+    /* ------------ 2B. RENDER SCATTER / GIANT HEART TABLE ------------ */
+    function renderScatterOrHeartTable(mode) {
+      const board = document.getElementById('scatterTableBoard');
+      board.innerHTML = '';
+      const tablePhotos = photos.filter(p => !isHung(p.idx));
+      const bw = Math.max(300, board.clientWidth - 180);
+      const bh = Math.max(300, board.clientHeight - 210);
+      const cx = board.clientWidth / 2 - 84;
+      const cy = board.clientHeight / 2 - 75;
+      const scale = Math.min(board.clientWidth, board.clientHeight) / 39;
+      const n = Math.max(1, tablePhotos.length);
+
+      tablePhotos.forEach((p, i) => {
+        const el = document.createElement('div');
+        el.className = 'table-polaroid' + (p.wide ? ' wide-card' : '');
+        el.dataset.index = p.idx;
+
+        if (mode === 'heart') {
+          const t = (i / n) * Math.PI * 2;
+          const hx = 16 * Math.pow(Math.sin(t), 3);
+          const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+          el.style.left = (cx + hx * scale) + 'px';
+          el.style.top = (cy + hy * scale) + 'px';
+          el.style.transform = `rotate(${((Math.random() * 10) - 5).toFixed(1)}deg) scale(0.88)`;
+          el.style.zIndex = 10 + i;
+        } else {
+          el.style.left = (16 + Math.random() * bw) + 'px';
+          el.style.top = (16 + Math.random() * bh) + 'px';
+          el.style.transform = `rotate(${(Math.random() * 26 - 13).toFixed(1)}deg)`;
+        }
+
+        el.innerHTML = `
+          <img src="${p.src}" alt="${p.cap}" loading="lazy" />
+          <span class="table-polaroid-cap">${p.cap}</span>
+          <button class="clip-up-btn" onclick="clipToClothesline(event, ${p.idx})">📌 Hang on Line</button>
+        `;
+        board.appendChild(el);
+        makeTableCardDraggable(el, p.idx);
+      });
+    }
+
+    function makeTableCardDraggable(el, index) {
+      let startX = 0, startY = 0, origLeft = 0, origTop = 0, moved = false, dragging = false;
+      const dropZone = document.getElementById('clotheslineDropZone');
+
+      el.addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) return;
+        dragging = true;
+        moved = false;
+        topZ++;
+        el.style.zIndex = topZ;
+        startX = e.clientX;
+        startY = e.clientY;
+        origLeft = parseFloat(el.style.left) || 0;
+        origTop = parseFloat(el.style.top) || 0;
+        el.classList.add('dragging');
+        el.setPointerCapture(e.pointerId);
+      });
+
+      el.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+        el.style.left = (origLeft + dx) + 'px';
+        el.style.top = (origTop + dy) + 'px';
+
+        const dzRect = dropZone.getBoundingClientRect();
+        const overLine = (e.clientY >= dzRect.top - 30 && e.clientY <= dzRect.bottom + 45);
+        dropZone.classList.toggle('drag-over', overLine);
+      });
+
+      el.addEventListener('pointerup', e => {
+        if (!dragging) return;
+        dragging = false;
+        el.classList.remove('dragging');
+        dropZone.classList.remove('drag-over');
+
+        const dzRect = dropZone.getBoundingClientRect();
+        const droppedOnClothesline = moved && (e.clientY >= dzRect.top - 30 && e.clientY <= dzRect.bottom + 45 || parseFloat(el.style.top) < -20);
+
+        if (droppedOnClothesline) {
+          clipToClothesline(null, index);
+        } else if (!moved) {
+          openPolaroidModal(index);
+        }
+      });
+    }
+
+    /* ------------ CLIP / UNCLIP ACTIONS ------------ */
+    function clipToClothesline(e, idx) {
+      if (e) e.stopPropagation();
+      if (!isHung(idx)) {
+        hungOrder.push(idx);
+      }
+      lastClippedIdx = idx;
+      document.getElementById('reelFinaleBanner').classList.remove('show');
+      renderAll();
+    }
+
+    function unclipToTable(e, idx) {
+      if (e) e.stopPropagation();
+      hungOrder = hungOrder.filter(i => i !== idx);
+      lastClippedIdx = -1;
+      document.getElementById('reelFinaleBanner').classList.remove('show');
+      renderAll();
+    }
+
+    function hangAllOnClothesline() {
+      photos.forEach(p => {
+        if (!isHung(p.idx)) hungOrder.push(p.idx);
+      });
+      lastClippedIdx = -1;
+      renderAll();
+    }
+
+    function returnAllToTable() {
+      hungOrder = [];
+      lastClippedIdx = -1;
+      document.getElementById('reelFinaleBanner').classList.remove('show');
+      renderAll();
+    }
+
+    /* ------------ 3. AUTOMATIC VINTAGE 35MM FILM REEL RECAP & FINALE ------------ */
+    let reelWalkTimer = null;
+    let reelCurrentStep = 0;
+    let reelIsPlaying = false;
+    let reelIsPaused = false;
+
+    function renderAutoFilmRecap() {
+      const track = document.getElementById('filmRecapTrack');
+      const stage = document.getElementById('reelProjectorStage');
+      const prog = document.getElementById('reelProgressFill');
+
+      if (hungOrder.length === 0) {
+        stopReelInternal();
+        stage.classList.remove('active');
+        if (prog) prog.style.width = '0%';
+        track.innerHTML = `<div style="padding:32px;color:var(--beige-soft);font-family:'Caveat',cursive;font-size:1.6rem;">As soon as you hang photos from the packs onto the clothesline above, your Vintage Film Reel will build its recap here in your exact order! 🎞️</div>`;
+        return;
+      }
+
+      track.innerHTML = hungOrder.map((photoIdx, k) => {
+        const p = photos[photoIdx];
+        const wideClass = p.wide ? 'wide-card' : '';
+        return `
+          <div class="film-frame ${wideClass}" id="reelFrame_${k}" onclick="selectReelStep(${k})">
+            <div class="film-frame-num">
+              <span>NN • 35MM</span>
+              <span>SCENE #${String(k + 1).padStart(2, '0')}</span>
+            </div>
+            <img src="${p.src}" alt="${p.cap}" loading="lazy" />
+            <div class="film-frame-cap">${p.cap}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateReelControlsUI() {
+      const playBtn = document.getElementById('btnPlayReelRecap');
+      const pauseBtn = document.getElementById('btnPauseReelRecap');
+      const badge = document.getElementById('reelStatusBadge');
+
+      if (reelIsPlaying) {
+        playBtn.textContent = '🎞️ Playing...';
+        playBtn.disabled = true;
+        playBtn.style.opacity = '0.65';
+        pauseBtn.disabled = false;
+        pauseBtn.style.opacity = '1';
+        badge.textContent = `Playing Scene #${String(reelCurrentStep + 1).padStart(2, '0')} of ${hungOrder.length}`;
+      } else if (reelIsPaused) {
+        playBtn.textContent = '▶ Resume Reel';
+        playBtn.disabled = false;
+        playBtn.style.opacity = '1';
+        pauseBtn.disabled = true;
+        pauseBtn.style.opacity = '0.5';
+        badge.textContent = `Paused at Scene #${String(reelCurrentStep + 1).padStart(2, '0')} of ${hungOrder.length}`;
+      } else {
+        playBtn.textContent = '▶ Play Reel';
+        playBtn.disabled = false;
+        playBtn.style.opacity = '1';
+        pauseBtn.disabled = true;
+        pauseBtn.style.opacity = '0.5';
+        badge.textContent = 'Recaps the exact order you hang on the clothesline';
+      }
+    }
+
+    function renderProjectorClip(k) {
+      const stage = document.getElementById('reelProjectorStage');
+      const prog = document.getElementById('reelProgressFill');
+      const track = document.getElementById('filmRecapTrack');
+      const stripBox = document.getElementById('filmStripBox');
+
+      if (k < 0 || k >= hungOrder.length) return;
+      const photoIdx = hungOrder[k];
+      const p = photos[photoIdx];
+      const wideClass = p.wide ? 'wide-card' : '';
+
+      // Update progress bar smoothly
+      const pct = ((k + 1) / hungOrder.length) * 100;
+      if (prog) prog.style.width = pct + '%';
+
+      // Render dynamic clip-to-clip Projector Spotlight Card
+      stage.classList.add('active');
+      stage.innerHTML = `
+        <div class="projector-polaroid ${wideClass}" onclick="openPolaroidModal(${photoIdx})" style="cursor:pointer;" title="Click to open 3D Polaroid">
+          <img src="${p.src}" alt="${p.cap}" />
+          <div class="hung-caption" style="font-size:1.4rem;margin-top:8px;">${p.cap}</div>
+        </div>
+        <div class="projector-story-box">
+          <span class="projector-scene-tag">🎞️ SCENE #${String(k + 1).padStart(2, '0')} OF ${String(hungOrder.length).padStart(2, '0')} • ${p.packNum}</span>
+          <h3>${p.cap}</h3>
+          <p>"${p.note}"</p>
+        </div>
+      `;
+
+      // Highlight active frame on the 35mm film strip & glide smoothly to center it
+      track.classList.add('reel-playing');
+      document.querySelectorAll('.film-frame').forEach(f => f.classList.remove('active-playing'));
+      const curFrame = document.getElementById('reelFrame_' + k);
+      if (curFrame && stripBox) {
+        curFrame.classList.add('active-playing');
+        const targetScroll = curFrame.offsetLeft - (stripBox.clientWidth / 2) + (curFrame.clientWidth / 2);
+        stripBox.scrollTo({ left: Math.max(0, targetScroll), behavior: 'smooth' });
+      }
+    }
+
+    function selectReelStep(k) {
+      reelCurrentStep = k;
+      renderProjectorClip(k);
+      if (!reelIsPlaying) {
+        reelIsPaused = true;
+        updateReelControlsUI();
+      }
+    }
+
+    function playOrResumeReel() {
+      if (hungOrder.length === 0) {
+        hangAllOnClothesline();
+      }
+      if (reelWalkTimer) clearInterval(reelWalkTimer);
+
+      const banner = document.getElementById('reelFinaleBanner');
+      banner.classList.remove('show');
+
+      if (!reelIsPaused || reelCurrentStep >= hungOrder.length) {
+        reelCurrentStep = 0;
+      }
+
+      reelIsPlaying = true;
+      reelIsPaused = false;
+      renderProjectorClip(reelCurrentStep);
+      updateReelControlsUI();
+
+      reelWalkTimer = setInterval(() => {
+        reelCurrentStep++;
+        if (reelCurrentStep < hungOrder.length) {
+          renderProjectorClip(reelCurrentStep);
+          updateReelControlsUI();
+        } else {
+          // REEL FINISHED! Trigger the 3D Tree Chopping -> Suit & Dress Photo + "I love you Natoulyy" Finale!
+          stopReelInternal();
+          document.getElementById('btnPlayReelRecap').textContent = '▶ Replay Reel';
+          document.getElementById('reelStatusBadge').textContent = 'Reel Complete • Happy Birthday ✨';
+          trigger3DTreeChopFinale();
+        }
+      }, 950);
+    }
+
+    let chopTimers = [];
+    let currentTreeChops = 0;
+    let chopBusy = false;
+
+    function clearChopTimers() {
+      chopTimers.forEach(t => clearTimeout(t));
+      chopTimers = [];
+    }
+
+    function spawnWoodChipsAndLeaves(burstCount = 12) {
+      const treeWrap = document.getElementById('tree3DWrapper');
+      if (!treeWrap) return;
+      const items = ['🪵', '🌿', '🍂', '✨', '🤍'];
+      for (let i = 0; i < burstCount; i++) {
+        const chip = document.createElement('span');
+        chip.className = 'wood-chip';
+        chip.textContent = items[i % items.length];
+        chip.style.left = '50%';
+        chip.style.top = '210px';
+        chip.style.fontSize = (1.1 + Math.random() * 0.8) + 'rem';
+        chip.style.setProperty('--cx', (Math.random() * 240 - 120).toFixed(0) + 'px');
+        chip.style.setProperty('--cy', (-30 - Math.random() * 140).toFixed(0) + 'px');
+        chip.style.setProperty('--cr', (Math.random() * 540 - 270).toFixed(0) + 'deg');
+        treeWrap.appendChild(chip);
+        setTimeout(() => chip.remove(), 950);
+      }
+    }
+
+    function trigger3DTreeChopFinale() {
+      clearChopTimers();
+      currentTreeChops = 0;
+      chopBusy = false;
+
+      const banner = document.getElementById('reelFinaleBanner');
+      const chopStage = document.getElementById('treeChopStage');
+      const treeWrap = document.getElementById('tree3DWrapper');
+      const axe = document.getElementById('axe3D');
+      const crack = document.getElementById('chopCrackGlow');
+      const caption = document.getElementById('chopStatusCaption');
+      const chopBtn = document.getElementById('natalieChopBtn');
+      const showcase = document.getElementById('finaleRevealShowcase');
+
+      // Reset state so Natalie can chop the 3D tree in 3 clicks!
+      banner.classList.add('show');
+      chopStage.style.display = 'flex';
+      showcase.classList.remove('revealed');
+      treeWrap.classList.remove('chopped', 'hit-shake');
+      axe.classList.remove('swinging');
+      crack.style.transform = 'translateX(-50%) scaleX(0)';
+
+      [1, 2, 3].forEach(n => {
+        const pill = document.getElementById('chopPill' + n);
+        if (pill) pill.classList.remove('done');
+      });
+
+      caption.textContent = 'An ancient forest tree stands in the way! Tap the tree (or click below) 3 times to chop it down, Natoulaa! 🪓✨';
+      if (chopBtn) {
+        chopBtn.style.display = 'inline-block';
+        chopBtn.textContent = '🪓 Tap to Chop the Tree, Natoulaa! (0 / 3)';
+      }
+
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function handleNatalieTreeChop() {
+      if (chopBusy || currentTreeChops >= 3) return;
+      chopBusy = true;
+      currentTreeChops++;
+
+      const chopStage = document.getElementById('treeChopStage');
+      const treeWrap = document.getElementById('tree3DWrapper');
+      const axe = document.getElementById('axe3D');
+      const crack = document.getElementById('chopCrackGlow');
+      const caption = document.getElementById('chopStatusCaption');
+      const chopBtn = document.getElementById('natalieChopBtn');
+      const showcase = document.getElementById('finaleRevealShowcase');
+
+      // Swing the 3D Golden Axe!
+      axe.classList.remove('swinging');
+      treeWrap.classList.remove('hit-shake');
+      void axe.offsetWidth; // trigger reflow
+      axe.classList.add('swinging');
+
+      const hitNum = currentTreeChops;
+
+      chopTimers.push(setTimeout(() => {
+        treeWrap.classList.add('hit-shake');
+        const pill = document.getElementById('chopPill' + hitNum);
+        if (pill) pill.classList.add('done');
+
+        if (hitNum === 1) {
+          crack.style.transform = 'translateX(-50%) scaleX(0.48)';
+          caption.textContent = '🪓 CHOP 1 / 3! Golden light cracks through the bark — hit it again, Natoulaa! ✨';
+          if (chopBtn) chopBtn.textContent = '🪓 Chop Again, Natoulaa! (1 / 3)';
+          spawnWoodChipsAndLeaves(16);
+          chopBusy = false;
+        } else if (hitNum === 2) {
+          crack.style.transform = 'translateX(-50%) scaleX(0.95)';
+          caption.textContent = '🪓 CHOP 2 / 3! Almost through the trunk! One final swing, Natoo! 🔥';
+          if (chopBtn) chopBtn.textContent = '🪓 One Last Swing, Natoo! (2 / 3)';
+          spawnWoodChipsAndLeaves(22);
+          chopBusy = false;
+        } else if (hitNum === 3) {
+          crack.style.transform = 'translateX(-50%) scaleX(1.45)';
+          caption.textContent = '🪓 TIMBERRRR! You chopped it down! Look what was glowing inside the heart of the tree... ✨';
+          if (chopBtn) {
+            chopBtn.textContent = '🌲 TIMBERRRR! (3 / 3)';
+            chopBtn.style.display = 'none';
+          }
+          spawnWoodChipsAndLeaves(36);
+          treeWrap.classList.add('chopped');
+
+          // Transition to the Suit & Dress photo + "I love you Natoulyy" after the tree topples!
+          chopTimers.push(setTimeout(() => {
+            chopStage.style.display = 'none';
+            showcase.classList.add('revealed');
+            chopBusy = false;
+          }, 1150));
+        }
+      }, 240));
+    }
+
+    /* ------------ "NOT NICE" + McDONALD'S INSIDE JOKE OVERLAY (NN CLICK) ------------ */
+    let notNiceBurstInterval = null;
+
+    function triggerNotNiceEasterEgg(e) {
+      if (e) e.stopPropagation();
+      const overlay = document.getElementById('notNiceOverlay');
+      if (!overlay) return;
+      overlay.classList.remove('active');
+      void overlay.offsetWidth; // trigger fresh slam & screen shake
+      overlay.classList.add('active');
+
+      spawnNotNiceExplosion(48);
+      if (notNiceBurstInterval) clearInterval(notNiceBurstInterval);
+      notNiceBurstInterval = setInterval(() => {
+        if (overlay.classList.contains('active')) {
+          spawnNotNiceExplosion(18);
+        }
+      }, 1100);
+    }
+
+    function spawnNotNiceExplosion(count = 36) {
+      const layer = document.getElementById('notNiceParticleLayer');
+      if (!layer) return;
+      const items = [
+        '🍟', '🍔', '🍟', '✨', '🔥', 'NOT NICE', 'NN',
+        `<svg width="34" height="28" viewBox="0 0 240 190" fill="none"><path d="M22 178 C22 72, 46 14, 74 14 C98 14, 114 58, 120 144 C126 58, 142 14, 166 14 C194 14, 218 72, 218 178 H190 C190 92, 178 44, 164 44 C150 44, 136 92, 134 178 H106 C104 92, 90 44, 76 44 C62 44, 50 92, 50 178 H22 Z" fill="#FFC72C" stroke="#DA291C" stroke-width="6"/></svg>`
+      ];
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'not-nice-particle';
+        const pick = items[i % items.length];
+        if (pick.startsWith('<svg')) {
+          el.innerHTML = pick;
+        } else if (pick === 'NOT NICE' || pick === 'NN') {
+          el.textContent = pick;
+          el.style.fontFamily = "'Cormorant Garamond', serif";
+          el.style.fontWeight = '900';
+          el.style.color = '#FFC72C';
+          el.style.background = '#DA291C';
+          el.style.padding = '3px 10px';
+          el.style.borderRadius = '999px';
+          el.style.border = '1.5px solid #FFC72C';
+          el.style.fontSize = '0.95rem';
+        } else {
+          el.textContent = pick;
+          el.style.fontSize = (1.5 + Math.random() * 1.6) + 'rem';
+        }
+
+        const startX = 15 + Math.random() * 70;
+        const startY = 30 + Math.random() * 40;
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 160 + Math.random() * 460;
+        const tx = (Math.cos(angle) * dist).toFixed(0) + 'px';
+        const ty = (Math.sin(angle) * dist).toFixed(0) + 'px';
+        const rot = (Math.random() * 720 - 360).toFixed(0) + 'deg';
+        const dur = (1.1 + Math.random() * 1.1).toFixed(2) + 's';
+        const sc = (0.9 + Math.random() * 1.1).toFixed(2);
+
+        el.style.left = startX + 'vw';
+        el.style.top = startY + 'vh';
+        el.style.setProperty('--tx', tx);
+        el.style.setProperty('--ty', ty);
+        el.style.setProperty('--rot', rot);
+        el.style.setProperty('--dur', dur);
+        el.style.setProperty('--sc', sc);
+
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 2250);
+      }
+    }
+
+    function closeNotNiceEasterEgg() {
+      const overlay = document.getElementById('notNiceOverlay');
+      if (overlay) overlay.classList.remove('active');
+      if (notNiceBurstInterval) {
+        clearInterval(notNiceBurstInterval);
+        notNiceBurstInterval = null;
+      }
+      const layer = document.getElementById('notNiceParticleLayer');
+      if (layer) layer.innerHTML = '';
+    }
+
+    function openSuitPhotoInModal() {
+      const suitIdx = photos.findIndex(p => p.src.includes('12.55.13 AM (1)'));
+      if (suitIdx !== -1) openPolaroidModal(suitIdx);
+    }
+
+    function pauseReelRecap() {
+      if (!reelIsPlaying) return;
+      if (reelWalkTimer) {
+        clearInterval(reelWalkTimer);
+        reelWalkTimer = null;
+      }
+      reelIsPlaying = false;
+      reelIsPaused = true;
+      updateReelControlsUI();
+    }
+
+    function restartReelRecap() {
+      stopReelInternal();
+      reelCurrentStep = 0;
+      reelIsPaused = false;
+      playOrResumeReel();
+    }
+
+    function stopReelInternal() {
+      if (reelWalkTimer) {
+        clearInterval(reelWalkTimer);
+        reelWalkTimer = null;
+      }
+      reelIsPlaying = false;
+      reelIsPaused = false;
+      const track = document.getElementById('filmRecapTrack');
+      if (track) track.classList.remove('reel-playing');
+      document.querySelectorAll('.film-frame').forEach(f => f.classList.remove('active-playing'));
+      updateReelControlsUI();
+    }
+
+    // Also reveal the finale if the user manually scrolls the film reel container all the way to the end!
+    const filmStripBox = document.getElementById('filmStripBox');
+    filmStripBox.addEventListener('scroll', () => {
+      const banner = document.getElementById('reelFinaleBanner');
+      if (!reelIsPlaying && !banner.classList.contains('show') && hungOrder.length > 0 && filmStripBox.scrollLeft + filmStripBox.clientWidth >= filmStripBox.scrollWidth - 20) {
+        trigger3DTreeChopFinale();
+      }
+    });
+
+    /* ------------ 4. INTERACTIVE VIDEO DICE ROLLER FOR NATOULLL ------------ */
+    const diceFaces = ['⚀', '⚁', '⚂', '⚃'];
+    let diceRolling = false;
+
+    function tossVideoDice() {
+      if (diceRolling) return;
+      diceRolling = true;
+
+      const cube = document.getElementById('diceCube');
+      const status = document.getElementById('diceStatusText');
+      document.querySelectorAll('.video-polaroid-card').forEach(c => c.classList.remove('dice-winner'));
+
+      cube.classList.add('rolling');
+      status.textContent = 'Tossing the dice for Natoulaa... 🎲✨';
+
+      let ticks = 0;
+      const rollInterval = setInterval(() => {
+        cube.textContent = diceFaces[ticks % 4];
+        ticks++;
+      }, 110);
+
+      setTimeout(() => {
+        clearInterval(rollInterval);
+        cube.classList.remove('rolling');
+        const chosen = Math.floor(Math.random() * 4) + 1; // 1 to 4
+        cube.textContent = `${chosen}`;
+        status.innerHTML = `🎉 The dice landed on <strong>Video #${chosen}</strong>! Let's play Video #${chosen} first, Natoo!`;
+
+        const winnerCard = document.getElementById('videoCard' + chosen);
+        if (winnerCard) {
+          winnerCard.classList.add('dice-winner');
+          winnerCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        diceRolling = false;
+      }, 1150);
+    }
+
+    /* ------------ FALLING LEAVES & MINI PHOTO LOCKETS (SNOWFALL) ------------ */
+    let snowfallActive = true;
+    const leafSVGs = [
+      `<svg width="24" height="24" viewBox="0 0 24 24" fill="#C6A978"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>`,
+      `<svg width="22" height="22" viewBox="0 0 24 24" fill="#3A4F33"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>`,
+      `<svg width="20" height="20" viewBox="0 0 24 24" fill="#8C5B3E"><path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>`
+    ];
+
+    function spawnSnowfallItem() {
+      if (!snowfallActive) return;
+      const layer = document.getElementById('snowfallLayer');
+      const isPhotoDrop = Math.random() < 0.25;
+      const el = document.createElement('div');
+      const leftVW = 3 + Math.random() * 92;
+      const dur = (9 + Math.random() * 7).toFixed(1);
+      const swayMid = (Math.random() * 110 - 55).toFixed(0) + 'px';
+      const swayEnd = (Math.random() * 110 - 55).toFixed(0) + 'px';
+      const rotMid = (Math.random() * 50 - 25).toFixed(0) + 'deg';
+      const rotEnd = (Math.random() * 70 - 35).toFixed(0) + 'deg';
+
+      el.style.left = leftVW + 'vw';
+      el.style.animationDuration = dur + 's';
+      el.style.setProperty('--sway-mid', swayMid);
+      el.style.setProperty('--sway-end', swayEnd);
+      el.style.setProperty('--rot-mid', rotMid);
+      el.style.setProperty('--rot-end', rotEnd);
+
+      if (isPhotoDrop) {
+        const useSunsetPP = Math.random() < 0.14;
+        if (useSunsetPP) {
+          el.className = 'falling-photo-drop';
+          el.title = 'Natoulll ✨ (Click to view!)';
+          el.innerHTML = `<img src="photos/WhatsApp Image 2026-11-26 at 5.54.34 PM.jpeg" alt="Natoulll" />`;
+          el.onclick = e => openDivaSpotlight(e);
+        } else {
+          const randIdx = Math.floor(Math.random() * photos.length);
+          const p = photos[randIdx];
+          el.className = 'falling-photo-drop';
+          el.title = `${p.cap} (Click to view!)`;
+          el.innerHTML = `<img src="${p.src}" alt="${p.cap}" />`;
+          el.onclick = () => openPolaroidModal(randIdx);
+        }
+      } else {
+        el.className = 'falling-leaf';
+        el.innerHTML = leafSVGs[Math.floor(Math.random() * leafSVGs.length)];
+      }
+
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), parseFloat(dur) * 1000);
+    }
+
+    setInterval(spawnSnowfallItem, 1500);
+
+    function toggleLeafSnowfall() {
+      snowfallActive = !snowfallActive;
+      const btn = document.getElementById('snowToggleBtn');
+      btn.textContent = snowfallActive ? '🍂 Falling Leaves & Photos: ON' : '🍂 Falling Leaves & Photos: OFF';
+      if (!snowfallActive) {
+        document.getElementById('snowfallLayer').innerHTML = '';
+      }
+    }
+
+    /* ------------ TAB 2: INTERACTIVE CENTERED 99 FIFA CARD, BARÇA EFFECT, GABY STRIKER, MESSI & COLD 99-99 DRAW ------------ */
+    let matchShotsCount = 14;
+    let matchBlocksCount = 99;
+    let matchSmilesCount = 1;
+    let gabyGoals = 1;
+    let shotInProgress = false;
+
+    function bumpScorePill() {
+      const pill = document.getElementById('liveScorePill');
+      if (!pill) return;
+      pill.classList.remove('bump');
+      void pill.offsetWidth;
+      pill.classList.add('bump');
+    }
+
+    function spawnBarcaConfetti(containerEl, count = 24) {
+      if (!containerEl) return;
+      const items = ['🔵', '🔴', '✨', '⚽', '🐐', '💛'];
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'barca-confetti-dot';
+        dot.textContent = items[i % items.length];
+        dot.style.left = (20 + Math.random() * 60) + '%';
+        dot.style.top = (25 + Math.random() * 50) + '%';
+        dot.style.fontSize = (1.1 + Math.random() * 0.9) + 'rem';
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 80 + Math.random() * 190;
+        dot.style.setProperty('--bx', (Math.cos(angle) * dist).toFixed(0) + 'px');
+        dot.style.setProperty('--by', (Math.sin(angle) * dist).toFixed(0) + 'px');
+        dot.style.setProperty('--br', (Math.random() * 540 - 270).toFixed(0) + 'deg');
+        containerEl.appendChild(dot);
+        setTimeout(() => dot.remove(), 1350);
+      }
+    }
+
+    function toggleBarcaEffect(e) {
+      if (e) e.stopPropagation();
+      const stage = document.getElementById('fifaCenterStage');
+      if (!stage) return;
+      stage.classList.toggle('barca-mode');
+      triggerBarcaFlare();
+    }
+
+    function triggerBarcaFlare(e) {
+      if (e) e.stopPropagation();
+      const stage = document.getElementById('fifaCenterStage');
+      const card = document.getElementById('centerFifaCard');
+      const popup = document.getElementById('cardScoutPopup');
+      if (stage && !stage.classList.contains('barca-mode')) {
+        stage.classList.add('barca-mode');
+      }
+      if (card) {
+        card.classList.remove('walkout-flare');
+        void card.offsetWidth;
+        card.classList.add('walkout-flare');
+      }
+      spawnBarcaConfetti(stage, 28);
+      if (popup) {
+        popup.innerHTML = '🔵🔴 <strong>VISCA EL BARÇA WALKOUT!</strong> Camp Nou Blaugrana flares erupt! Position: <strong>CB / WALL</strong> • Club: <strong>FC Barcelona 99 Defense</strong>!';
+      }
+    }
+
+    function triggerFifaWalkout() {
+      triggerBarcaFlare();
+    }
+
+    function inspectCardStat(statKey, rowEl) {
+      document.querySelectorAll('.stat-row').forEach(r => r.classList.remove('active-stat'));
+      if (rowEl) rowEl.classList.add('active-stat');
+      const popup = document.getElementById('cardScoutPopup');
+      if (!popup) return;
+
+      const messages = {
+        flirt: '🛡️ <strong>Blocking My Flirting (99/99):</strong> Prime Puyol & Maldini combined. Can sense a smooth compliment coming from 40 yards away and intercepts it mid-sentence!',
+        subject: '💨 <strong>Changing the Subject (98/99):</strong> Faster counter-attack speed than Camp Nou tiki-taka. Transitions from a romantic moment to a random topic in 0.2 seconds!',
+        haha: '🧱 <strong>Tactical "Haha" Clearances (97/99):</strong> When under heavy pressure inside the 18-yard box, deploys a clean "Haha" or sticker to clear the ball into row Z!',
+        hard: '🔒 <strong>Playing Hard to Get (99/99):</strong> Zero defensive errors in 90 minutes. Even Pep Guardiola has no tactical board solution for this low block!',
+        fall: '🤎 <strong>Making Me Fall Anyway (100/99 — BROKEN STAT!):</strong> The one stat that breaks the FIFA engine. The harder she defends, the more worth it every single minute on the pitch becomes!'
+      };
+      popup.innerHTML = messages[statKey] || '';
+      triggerFifaWalkoutOnlyAnim();
+    }
+
+    function triggerFifaWalkoutOnlyAnim() {
+      const card = document.getElementById('centerFifaCard');
+      if (!card) return;
+      card.classList.remove('walkout-flare');
+      void card.offsetWidth;
+      card.classList.add('walkout-flare');
+    }
+
+    function triggerEssentialTreasure(key, cardEl) {
+      document.querySelectorAll('.essential-item-card').forEach(c => c.classList.remove('active-item'));
+      if (cardEl) cardEl.classList.add('active-item');
+      const toast = document.getElementById('essentialToast');
+      if (!toast) return;
+
+      const notes = {
+        molto: '🐱🐾 "Meow!" — Molto officially approves of this birthday website! 10/10 purrs & headbutts for his favorite human Natoulll! 🤎',
+        owala: '🧋💧 Sip check! Natoulll\'s emotional-support Owala is 100% chilled and right beside her as always! ✨',
+        tvlaptop: '📺💻🎬 Rendering 4K masterpiece on "The TV" (her giant-screen laptop)! Editing timeline locked in — best editor in the game! ✂️✨'
+      };
+      toast.classList.remove('show');
+      void toast.offsetWidth;
+      toast.textContent = notes[key] || '';
+      toast.classList.add('show');
+    }
+
+    function inspectPlayStyle(styleKey, btnEl) {
+      document.querySelectorAll('.playstyle-badge').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const popup = document.getElementById('cardScoutPopup');
+      if (!popup) return;
+
+      const styles = {
+        anticipate: '🛡️ <strong>PlayStyle+ — Anticipate+:</strong> Natoulll reads the text before you even finish typing it. 100% tackle success rate!',
+        intercept: '🧱 <strong>PlayStyle+ — Slide Tackle+:</strong> Cleanly slides in to deflect any obvious hint without drawing a single foul from the referee!',
+        smile: '🔵🔴 <strong>PlayStyle+ — Unfair Barça Smile+:</strong> Stuns the opposing striker for 10 full seconds. Automatically makes Gaby forget his entire tactical gameplan!',
+        molto: '🐱🥐 <strong>PlayStyle+ — Molto Assist+:</strong> Summons her beloved cat Molto onto the pitch for a 2-vs-1 double-team block. Impossible to dribble past!',
+        tvowala: '📺🧋 <strong>PlayStyle+ — "The TV" Laptop &amp; Owala Shield+:</strong> Takes a sip from her Owala and opens her giant "TV" laptop screen to edit a project — 100% immunity to late-night texts!'
+      };
+      popup.innerHTML = styles[styleKey] || '';
+      triggerFifaWalkoutOnlyAnim();
+    }
+
+    function shootAtGoal(corner, shotType) {
+      if (shotInProgress) return;
+      shotInProgress = true;
+
+      const pitch = document.getElementById('interactivePitch');
+      const ball = document.getElementById('pitchBall');
+      const striker = document.getElementById('pitchStriker');
+      const defender = document.getElementById('pitchDefender');
+      const defTag = document.getElementById('pitchDefenderTag');
+      const goalFrame = document.getElementById('goalFrame');
+      const messiPopup = document.getElementById('messiGoalPopup');
+      const messiSub = document.getElementById('messiGoalSubtext');
+      const resultBox = document.getElementById('shotResult');
+
+      if (messiPopup) messiPopup.classList.remove('show');
+
+      // Target coordinates inside the pitch
+      const coords = {
+        tl: { ballTop: '32px', ballLeft: '22%', defTop: '26px', defLeft: '23%', defRot: '-18deg' },
+        tr: { ballTop: '32px', ballLeft: '78%', defTop: '26px', defLeft: '77%', defRot: '18deg' },
+        bl: { ballTop: '98px', ballLeft: '24%', defTop: '78px', defLeft: '25%', defRot: '-14deg' },
+        br: { ballTop: '98px', ballLeft: '76%', defTop: '78px', defLeft: '50%', defRot: '0deg' },
+        mid: { ballTop: '58px', ballLeft: '50%', defTop: '52px', defLeft: '50%', defRot: '0deg' }
+      };
+
+      const target = coords[corner] || coords.tl;
+      const isGoal = (shotType === 'birthday' || shotType === 'coffee');
+
+      // 1. Gaby's photo steps up and kicks the ball!
+      if (striker) {
+        striker.classList.add('striker-kicking');
+      }
+
+      // 2. Kick ball toward target
+      ball.style.top = target.ballTop;
+      ball.style.left = target.ballLeft;
+      ball.style.transform = 'translate(-50%, -50%) scale(0.75) rotate(360deg)';
+
+      // 3. Move 99 Defender Natoulaa
+      if (shotType === 'birthday') {
+        defender.style.top = '72px';
+        defender.style.left = '25%';
+        defender.style.transform = 'translate(-50%, 0) rotate(-12deg)';
+        defTag.textContent = '😲 UNBLOCKABLE!';
+      } else if (shotType === 'coffee') {
+        defender.style.top = '74px';
+        defender.style.left = '72%';
+        defender.style.transform = 'translate(-50%, 0) rotate(8deg)';
+        defTag.textContent = '☕ WAIT, BASBOUSA?!';
+      } else {
+        defender.style.top = target.defTop;
+        defender.style.left = target.defLeft;
+        defender.style.transform = `translate(-50%, 0) rotate(${target.defRot}) scale(1.08)`;
+        defTag.textContent = '🧱 99 BLOCKED!';
+      }
+
+      matchShotsCount++;
+      document.getElementById('statShotsCount').textContent = matchShotsCount;
+
+      setTimeout(() => {
+        if (striker) striker.classList.remove('striker-kicking');
+
+        if (!isGoal) {
+          // Ball bounces away off her 99 block!
+          ball.style.top = '155px';
+          ball.style.left = (corner === 'tl' || corner === 'bl') ? '12%' : '88%';
+          ball.style.transform = 'translate(-50%, -50%) scale(0.9) rotate(-180deg)';
+
+          matchBlocksCount++;
+          document.getElementById('statBlocksCount').textContent = matchBlocksCount;
+          document.getElementById('liveScorePill').textContent = `${gabyGoals} - ${matchBlocksCount}`;
+          bumpScorePill();
+
+          if (shotType === 'compliment') {
+            resultBox.innerHTML = '🧱 <strong>SAVED BY 99 DEFENSE!</strong> Gaby curled a smooth compliment toward the top-left corner, and Natoulaa casually headed it out with a subject-change tackle!';
+          } else if (shotType === 'subtle') {
+            resultBox.innerHTML = '🛡️ <strong>INTERCEPTED!</strong> Gaby tried a Tiki-Taka subtle hint to the right post, and Natoo read the pass 3 business days in advance!';
+          } else if (shotType === 'notnice') {
+            resultBox.innerHTML = '🍟 <strong>"NOT NICE" CLEARANCE!</strong> Gaby tried a McDonald\'s fake-out to the bottom corner, and she hit him with a classic "NOT NICE" slide tackle!';
+          }
+        } else {
+          // GOAL SCORED! SHOW LIONEL MESSI CELEBRATION!
+          goalFrame.classList.add('goal-scored-glow');
+          gabyGoals++;
+          matchSmilesCount++;
+          document.getElementById('statSmilesCount').textContent = matchSmilesCount;
+          document.getElementById('liveScorePill').textContent = `${gabyGoals} - ${matchBlocksCount}`;
+          bumpScorePill();
+          spawnBarcaConfetti(pitch, 32);
+
+          if (messiPopup) {
+            if (messiSub) {
+              messiSub.textContent = shotType === 'coffee'
+                ? 'Gaby distracted the 99 Defender with Coffee & Basbousa and chipped it in like prime Leo Messi!'
+                : 'A 90+1\' Birthday Worldie from Gaby into the corner! Leo Messi approves!';
+            }
+            messiPopup.classList.add('show');
+          }
+
+          if (shotType === 'coffee') {
+            resultBox.innerHTML = '☕⚽🐐 <strong>MESSI CHIP GOAL!</strong> Gaby offered "قهوة وبسبوسة بالقشطة", distracted the 99-rated defender, and chipped it into the net! Leo Messi is celebrating!';
+          } else {
+            resultBox.innerHTML = '🎂⚽🐐 <strong>GOOOOOOAL! (90+1\' MESSI WORLDIE!)</strong> Even a 99-rated Barça defender cannot block a whole website built just for her birthday!';
+          }
+        }
+      }, 360);
+
+      // Reset ball, defender, and Messi popup after play finishes
+      const resetDelay = isGoal ? 2800 : 1850;
+      setTimeout(() => {
+        ball.style.top = '196px';
+        ball.style.left = '50%';
+        ball.style.transform = 'translate(-50%, -50%) scale(1) rotate(0deg)';
+        defender.style.top = '72px';
+        defender.style.left = '50%';
+        defender.style.transform = 'translate(-50%, 0) rotate(0deg) scale(1)';
+        defTag.textContent = '🛡️ 99 WALL';
+        goalFrame.classList.remove('goal-scored-glow');
+        if (messiPopup) messiPopup.classList.remove('show');
+        shotInProgress = false;
+      }, resetDelay);
+    }
+
+    function triggerRefereeAction(actionType) {
+      const box = document.getElementById('refVerdictBox');
+      if (!box) return;
+      if (actionType === 'yellow') {
+        box.innerHTML = '🟨 <strong>OFFICIAL YELLOW CARD ISSUED!</strong> Booked in the 74th minute for excessive time-wasting and parking a double-decker bus in front of every compliment!';
+      } else if (actionType === 'red') {
+        box.innerHTML = '🟥 <strong>STRAIGHT RED CARD (OVERTURNED)!</strong> Booked for illegal levels of looking pretty on the pitch — but the referee refused to send her off because the match isn\'t worth playing without her!';
+      } else if (actionType === 'var') {
+        matchSmilesCount++;
+        document.getElementById('statSmilesCount').textContent = matchSmilesCount;
+        box.innerHTML = '📺 <strong>VAR MONITOR CHECK COMPLETE:</strong> After zooming in 400% on the 68th minute, VAR confirms Defender Natoulaa definitely smiled. Soft spot officially verified!';
+      } else if (actionType === 'trophy') {
+        triggerBarcaFlare();
+        box.innerHTML = '🏆 <strong>PLAYER OF THE SEASON &amp; BIRTHDAY TROPHY:</strong> Unanimously awarded to 99-Rated Natoulll — the toughest defender and my favorite teammate forever! 🤎';
+      }
+    }
+
+    function askPressQuestion(qNum, btnEl) {
+      document.querySelectorAll('.press-q-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const ans = document.getElementById('pressAnswerBox');
+      if (!ans) return;
+
+      if (qNum === 1) {
+        ans.innerHTML = '🎙️ <strong>Natoulll (99 CB):</strong> "Honestly, it\'s all about discipline. When he starts trying to be smooth, I just keep my defensive line high and hit him with a quick subject change!"';
+      } else if (qNum === 2) {
+        ans.innerHTML = '🎙️ <strong>Natoulll (99 CB):</strong> "No comment on the 68th-minute VAR footage... okay fine, maybe I smiled once, but my 99 clean-sheet rating still stands!"';
+      } else if (qNum === 3) {
+        ans.innerHTML = '🎙️ <strong>Natoulll (99 CB):</strong> "First of all, exposing my tactics is NOT NICE 🍟... second of all, coffee and basbousa might be the only valid clause in my contract!"';
+      } else if (qNum === 4) {
+        ans.innerHTML = '🎙️ <strong>Natoulll (99 CB):</strong> "Molto is my head coach 🐱, my Owala is always full on the touchline 🧋, and if I didn\'t reply to Gaby\'s through-ball, I was locked in editing on my giant \'TV\' laptop screen 📺💻🎬!"';
+      }
+    }
+
+    /* ------------ COLD & ICY ENDINGS: "THE WINNER TAKES IT ALL" & "END IN A DRAW" ------------ */
+    function triggerWinnerTakesItAll() {
+      const reveal = document.getElementById('winnerNotMeReveal');
+      if (!reveal) return;
+      reveal.classList.remove('show');
+      void reveal.offsetWidth;
+      reveal.textContent = 'unfortunately not me';
+      reveal.classList.add('show');
+      reveal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function triggerColdDrawEnding() {
+      // Stop any background snowfall or active overlays
+      snowfallActive = false;
+      const snowLayer = document.getElementById('snowfallLayer');
+      if (snowLayer) snowLayer.innerHTML = '';
+      closeNotNiceEasterEgg();
+
+      // Update Scoreboard to 99 - 99 Draw with Handshakes
+      const scorePill = document.getElementById('liveScorePill');
+      const leagueTitle = document.getElementById('scoreboardLeagueTitle');
+      const matchClock = document.getElementById('liveMatchClock');
+
+      if (scorePill) scorePill.textContent = '99 - 99';
+      if (leagueTitle) leagueTitle.textContent = '❄️ FULL TIME • MATCH ENDED IN A DRAW ❄️';
+      if (matchClock) matchClock.textContent = '🤝 Handshakes at the Final Whistle';
+
+      // Activate Cold Draw Mode on body (hides all jokes, cards, tabs, and leaves ONLY the 99-99 scoreboard)
+      document.body.classList.add('cold-draw-mode');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ------------ 3D FLIPPABLE POLAROID LIGHTBOX ------------ */
+    let currentModalIdx = 0;
+    function openPolaroidModal(idx) {
+      currentModalIdx = idx;
+      document.getElementById('flipCard').classList.remove('flipped');
+      updateModalContent();
+      document.getElementById('polaroidModal').classList.add('open');
+    }
+
+    function updateModalContent() {
+      const item = photos[currentModalIdx];
+      document.getElementById('modalImg').src = item.src;
+      document.getElementById('modalCaption').textContent = item.cap;
+      document.getElementById('modalBackNote').textContent = `"${item.note}"`;
+    }
+
+    function toggleFlipCard() {
+      document.getElementById('flipCard').classList.toggle('flipped');
+    }
+
+    function stepModalPhoto(dir) {
+      document.getElementById('flipCard').classList.remove('flipped');
+      currentModalIdx = (currentModalIdx + dir + photos.length) % photos.length;
+      updateModalContent();
+    }
+
+    function closePolaroidModal() {
+      document.getElementById('polaroidModal').classList.remove('open');
+    }
+
+    function openDivaSpotlight(e) {
+      if (e) e.stopPropagation();
+      document.getElementById('divaSpotlightModal').classList.add('open');
+    }
+
+    function closeDivaSpotlight() {
+      document.getElementById('divaSpotlightModal').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && document.getElementById('notNiceOverlay').classList.contains('active')) {
+        closeNotNiceEasterEgg();
+        return;
+      }
+      if (e.key === 'Escape' && document.getElementById('divaSpotlightModal').classList.contains('open')) {
+        closeDivaSpotlight();
+        return;
+      }
+      if (!document.getElementById('polaroidModal').classList.contains('open')) return;
+      if (e.key === 'Escape') closePolaroidModal();
+      if (e.key === 'ArrowRight') stepModalPhoto(1);
+      if (e.key === 'ArrowLeft') stepModalPhoto(-1);
+      if (e.key === ' ') { e.preventDefault(); toggleFlipCard(); }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
